@@ -3,82 +3,61 @@
 import { useState } from "react";
 import { createQuoteAction, updateQuoteAction } from "@/app/books/[id]/actions";
 import type { Quote } from "@/types/quote";
-import { RichTextEditor } from '@/components/RichTextEditor'
-import PencilIcon from "@/components/PencilIcon"
+import { RichTextEditor } from "@/components/RichTextEditor";
+import PencilIcon from "@/components/PencilIcon";
 
 type Props = {
   bookId: string;
   quotes: Quote[];
 };
 
+const labelClass = "font-mono text-[11px] uppercase tracking-widest text-text-muted";
+const inputClass = "font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 py-2.5";
+const btnPrimary = "bg-primary text-primary-light rounded-lg px-[18px] py-[11px] text-[13px] font-medium font-body hover:opacity-90 transition-opacity";
+
 export default function QuoteSection({ bookId, quotes }: Props) {
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [contenido, setContenido] = useState('')
+  const [contenido, setContenido] = useState("");
 
   return (
     <section>
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold">Citas</h2>
-        <button
-          type="button"
-          onClick={() => setShowForm(!showForm)}
-          className="bg-accent text-white rounded-lg px-5 py-2 text-sm font-medium hover:opacity-90 transition-opacity"
-        >
-          {showForm ? "Cancelar" : "Agregar cita"}
+      <div className="flex items-end justify-between mb-4">
+        <div>
+          <p className={labelClass + " mb-1.5"}>Notas de lectura</p>
+          <h2 className="font-heading text-[28px] text-text">Citas</h2>
+        </div>
+        <button type="button" onClick={() => setShowForm(!showForm)} className={btnPrimary}>
+          {showForm ? "Cancelar" : "+ Agregar cita"}
         </button>
       </div>
 
       {showForm && (
         <form
           action={async (formData) => {
-            // Inyectamos el HTML del editor en el formData
-            formData.set('quote', contenido)
+            formData.set("quote", contenido);
             await createQuoteAction(formData);
             setShowForm(false);
-            setContenido('');
+            setContenido("");
           }}
-          className="flex flex-col gap-4 mb-8 p-6 bg-card-bg border border-card-border rounded-lg"
+          className="flex flex-col gap-4 mb-6 p-6 bg-card border border-card-border rounded-xl"
         >
           <input type="hidden" name="book_id" value={bookId} />
 
           <div className="flex flex-col gap-1">
-            <label className="text-sm text-muted">
-              Cita *
-            </label>
-            {/* Campo oculto que lleva el valor al servidor — lo llena el onChange de abajo */}
+            <label className={labelClass}>Cita *</label>
             <input type="hidden" name="quote" value={contenido} />
-            <RichTextEditor
-              placeholder="..."
-              onChange={setContenido}
-              limit={10000}
-            />
+            <RichTextEditor placeholder="..." onChange={setContenido} limit={10000} />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-1">
-              <label htmlFor="pages" className="text-sm text-muted">
-                página(s)
-              </label>
-              <input
-                type="text"
-                id="pages"
-                name="pages"
-                placeholder="42"
-                className="bg-card-bg border border-card-border rounded-lg px-5 py-3 text-sm"
-              />
+              <label htmlFor="pages" className={labelClass}>página(s)</label>
+              <input type="text" id="pages" name="pages" placeholder="42" className={inputClass} />
             </div>
-
             <div className="flex flex-col gap-1">
-              <label htmlFor="libreta" className="text-sm text-muted">
-                en libreta
-              </label>
-              <select
-                id="libreta"
-                name="libreta"
-                defaultValue="false"
-                className="bg-card-bg border border-card-border rounded-lg px-5 pr-10 py-3 text-sm"
-              >
+              <label htmlFor="libreta" className={labelClass}>en libreta</label>
+              <select id="libreta" name="libreta" defaultValue="false" className={inputClass}>
                 <option value="false">No</option>
                 <option value="true">Sí</option>
               </select>
@@ -87,8 +66,8 @@ export default function QuoteSection({ bookId, quotes }: Props) {
 
           <button
             type="submit"
-            disabled={!contenido || contenido === '<p></p>'}
-            className="mt-2 bg-accent text-white rounded-lg px-6 py-3 text-sm font-medium hover:opacity-90 transition-opacity self-start disabled:opacity-40 disabled:cursor-not-allowed"
+            disabled={!contenido || contenido === "<p></p>"}
+            className={btnPrimary + " self-start disabled:opacity-40 disabled:cursor-not-allowed"}
           >
             Guardar cita
           </button>
@@ -96,40 +75,35 @@ export default function QuoteSection({ bookId, quotes }: Props) {
       )}
 
       {quotes.length === 0 && !showForm && (
-        <p className="text-muted text-sm">No hay citas aún.</p>
+        <p className="text-text-muted text-sm font-body">No hay citas aún.</p>
       )}
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
         {quotes.map((q) =>
           editingId === q.id ? (
-            <QuoteEditForm
-              key={q.id}
-              quote={q}
-              bookId={bookId}
-              onDone={() => setEditingId(null)}
-            />
+            <QuoteEditForm key={q.id} quote={q} bookId={bookId} onDone={() => setEditingId(null)} />
           ) : (
             <div
               key={q.id}
-              className="p-5 rounded-lg bg-quote-bg text-quote-text"
+              className="bg-card border border-card-border border-l-[6px] border-l-purple rounded-xl px-[26px] py-[22px]"
             >
               <div className="flex justify-between items-start gap-4">
                 <div
-                  className="text-sm leading-relaxed flex-1 prose prose-sm max-w-none text-quote-text"
+                  className="font-heading text-[19px] leading-[1.55] text-text flex-1 prose prose-sm max-w-none"
                   dangerouslySetInnerHTML={{ __html: q.quote }}
                 />
                 <button
                   type="button"
                   onClick={() => setEditingId(q.id)}
-                  className="shrink-0 text-quote-meta hover:text-quote-text transition-colors"
+                  className="shrink-0 text-text-muted hover:text-text transition-colors"
                   aria-label="Editar cita"
                 >
                   <PencilIcon />
                 </button>
               </div>
-              <div className="flex gap-4 mt-3 text-xs text-quote-meta">
-                {q.pages && <span>Página {q.pages}</span>}
-                {q.libreta && <span>En libreta</span>}
+              <div className="flex gap-4 mt-3">
+                {q.pages && <span className={labelClass}>Página {q.pages}</span>}
+                {q.libreta && <span className={labelClass}>· En libreta</span>}
               </div>
             </div>
           )
@@ -146,7 +120,7 @@ function QuoteEditForm({ quote, bookId, onDone }: { quote: Quote; bookId: string
         await updateQuoteAction(formData);
         onDone();
       }}
-      className="p-5 bg-card-bg border border-accent/30 rounded-lg flex flex-col gap-3"
+      className="p-5 bg-card border border-primary/30 rounded-xl flex flex-col gap-3"
     >
       <input type="hidden" name="quote_id" value={quote.id} />
       <input type="hidden" name="book_id" value={bookId} />
@@ -156,26 +130,17 @@ function QuoteEditForm({ quote, bookId, onDone }: { quote: Quote; bookId: string
         defaultValue={quote.quote}
         required
         rows={3}
-        className="bg-white border border-card-border rounded-lg px-4 py-2 text-sm resize-y"
+        className={inputClass + " resize-y"}
       />
 
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col gap-1">
-          <label className="text-xs text-muted">Página</label>
-          <input
-            type="text"
-            name="pages"
-            defaultValue={quote.pages || ""}
-            className="bg-white border border-card-border rounded-lg px-4 py-2 text-sm"
-          />
+          <label className={labelClass}>Página</label>
+          <input type="text" name="pages" defaultValue={quote.pages || ""} className={inputClass} />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-xs text-muted">En libreta</label>
-          <select
-            name="libreta"
-            defaultValue={String(quote.libreta)}
-            className="bg-white border border-card-border rounded-lg px-4 pr-10 py-2 text-sm"
-          >
+          <label className={labelClass}>En libreta</label>
+          <select name="libreta" defaultValue={String(quote.libreta)} className={inputClass}>
             <option value="false">No</option>
             <option value="true">Sí</option>
           </select>
@@ -183,17 +148,8 @@ function QuoteEditForm({ quote, bookId, onDone }: { quote: Quote; bookId: string
       </div>
 
       <div className="flex gap-2">
-        <button
-          type="submit"
-          className="bg-accent text-white rounded-lg px-5 py-2 text-sm font-medium hover:opacity-90 transition-opacity"
-        >
-          Guardar
-        </button>
-        <button
-          type="button"
-          onClick={onDone}
-          className="border border-card-border rounded-lg px-5 py-2 text-sm font-medium hover:opacity-70 transition-opacity"
-        >
+        <button type="submit" className={btnPrimary}>Guardar</button>
+        <button type="button" onClick={onDone} className="border border-card-border rounded-lg px-5 py-2 text-[13px] font-medium font-body hover:opacity-70 transition-opacity">
           Cancelar
         </button>
       </div>

@@ -10,16 +10,37 @@ type AuthorsListProps = {
   countrys: Country[];
 };
 
-type SortOption = "name-asc" | "name-desc" | "birthday-asc" | "birthday-desc" | "country";
+type SortOption = "name-asc" | "name-desc";
+
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const labelClass = "font-mono text-[11px] uppercase tracking-widest text-text-muted";
+const selectClass = "font-body text-sm text-text bg-background border border-card-border rounded-lg px-3 py-2.5 min-w-[160px]";
+
+function getInitials(name: string, lastname: string | null) {
+  const first = name.charAt(0).toUpperCase();
+  const second = (lastname ?? name.split(" ")[1] ?? "").charAt(0).toUpperCase();
+  return `${first}${second}`;
+}
+
+function formatYears(birthday: number | null, death: number | null) {
+  if (!birthday) return "—";
+  if (death) return `${birthday} – ${death}`;
+  return String(birthday);
+}
 
 export default function AuthorsList({ authors, countrys }: AuthorsListProps) {
   const [search, setSearch] = useState("");
+  const [letterFilter, setLetterFilter] = useState("");
   const [countryFilter, setCountryFilter] = useState("");
   const [genderFilter, setGenderFilter] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("name-asc");
 
   const filtered = useMemo(() => {
     let result = authors.filter((a) => {
+      if (letterFilter) {
+        const firstChar = a.name.charAt(0).toUpperCase();
+        if (firstChar !== letterFilter) return false;
+      }
       if (countryFilter) {
         const countryName = countrys.find((c) => c.id === Number(countryFilter))?.name;
         if (countryName && !a.countries?.includes(countryName)) return false;
@@ -33,132 +54,129 @@ export default function AuthorsList({ authors, countrys }: AuthorsListProps) {
     });
 
     result.sort((a, b) => {
-      switch (sortBy) {
-        case "name-asc": return `${a.name} ${a.lastname ?? ""}`.localeCompare(`${b.name} ${b.lastname ?? ""}`);
-        case "name-desc": return `${b.name} ${b.lastname ?? ""}`.localeCompare(`${a.name} ${a.lastname ?? ""}`);
-        case "birthday-asc": return (a.birthday ?? 9999) - (b.birthday ?? 9999);
-        case "birthday-desc": return (b.birthday ?? 0) - (a.birthday ?? 0);
-        case "country": return (a.countries ?? "").localeCompare(b.countries ?? "");
-        default: return 0;
-      }
+      const nameA = `${a.name} ${a.lastname ?? ""}`;
+      const nameB = `${b.name} ${b.lastname ?? ""}`;
+      return sortBy === "name-asc" ? nameA.localeCompare(nameB) : nameB.localeCompare(nameA);
     });
 
     return result;
-  }, [authors, countryFilter, genderFilter, search, sortBy, countrys]);
+  }, [authors, letterFilter, countryFilter, genderFilter, search, sortBy, countrys]);
 
   return (
     <>
-      <div className="bg-card-bg border border-card-border rounded-xl p-6 mb-6 flex items-center gap-6">
-        <div className="shrink-0">
-          <p className="text-xs font-medium uppercase tracking-wide text-label">Total</p>
-          <p className="text-3xl font-bold text-title mt-1">{authors.length}</p>
-        </div>
-        <div className="relative flex-1">
-          <svg className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
+      {/* Alphabet tabs */}
+      <div className="flex">
+        <button
+          type="button"
+          onClick={() => setLetterFilter("")}
+          className={`font-mono text-[13px] px-3.5 py-2 rounded-t-lg border border-b-0 border-card-border transition-colors ${
+            letterFilter === ""
+              ? "bg-primary text-primary-light border-primary"
+              : "bg-highlight text-text-warm hover:bg-card"
+          }`}
+        >
+          Todas
+        </button>
+        {alphabet.map((letter) => (
+          <button
+            key={letter}
+            type="button"
+            onClick={() => setLetterFilter(letterFilter === letter ? "" : letter)}
+            className={`font-mono text-[13px] px-3.5 py-2 rounded-t-lg border border-b-0 border-card-border transition-colors ${
+              letterFilter === letter
+                ? "bg-primary text-primary-light border-primary"
+                : "bg-highlight text-text-warm hover:bg-card"
+            }`}
+          >
+            {letter}
+          </button>
+        ))}
+      </div>
+
+      {/* Filters */}
+      <section className="flex gap-4 items-end p-5 bg-card border border-card-border rounded-[0_12px_12px_12px] mb-8">
+        <label className="flex-1 flex flex-col gap-2">
+          <span className={labelClass}>Buscar ficha</span>
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar autor..."
-            className="w-full bg-white border border-card-border rounded-xl pl-11 pr-5 py-3 text-sm"
+            placeholder="Nombre de autor o autora…"
+            className={`${selectClass} w-full min-w-0`}
           />
-        </div>
-      </div>
+        </label>
+        <label className="flex flex-col gap-2">
+          <span className={labelClass}>País</span>
+          <select value={countryFilter} onChange={(e) => setCountryFilter(e.target.value)} className={selectClass}>
+            <option value="">Todos los países</option>
+            {countrys.map((c) => (
+              <option key={c.id} value={c.id}>{c.name}</option>
+            ))}
+          </select>
+        </label>
+        <label className="flex flex-col gap-2">
+          <span className={labelClass}>Género</span>
+          <select value={genderFilter} onChange={(e) => setGenderFilter(e.target.value)} className={selectClass}>
+            <option value="">Todos los géneros</option>
+            <option value="mujer">Mujer</option>
+            <option value="hombre">Hombre</option>
+            <option value="no definido">No definido</option>
+          </select>
+        </label>
+        <label className="flex flex-col gap-2">
+          <span className={labelClass}>Ordenar</span>
+          <select value={sortBy} onChange={(e) => setSortBy(e.target.value as SortOption)} className={selectClass}>
+            <option value="name-asc">Nombre A → Z</option>
+            <option value="name-desc">Nombre Z → A</option>
+          </select>
+        </label>
+      </section>
 
-      <div className="bg-card-bg border border-card-border rounded-xl p-6 mb-8">
-        <div className="flex flex-wrap gap-6">
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium uppercase tracking-wide text-label">País</span>
-            <select
-              value={countryFilter}
-              onChange={(e) => setCountryFilter(e.target.value)}
-              className="bg-white border border-card-border rounded-lg px-3 pr-8 py-1.5 text-xs text-value"
-            >
-              <option value="">Todos los países</option>
-              {countrys.map((country) => (
-                <option key={country.id} value={country.id}>
-                  {country.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium uppercase tracking-wide text-label">Género</span>
-            <select
-              value={genderFilter}
-              onChange={(e) => setGenderFilter(e.target.value)}
-              className="bg-white border border-card-border rounded-lg px-3 pr-8 py-1.5 text-xs text-value"
-            >
-              <option value="">Todos los géneros</option>
-              <option value="mujer">Mujer</option>
-              <option value="hombre">Hombre</option>
-              <option value="no definido">No definido</option>
-            </select>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium uppercase tracking-wide text-label">Ordenar por</span>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="bg-white border border-card-border rounded-lg px-3 pr-8 py-1.5 text-xs text-value"
-            >
-              <option value="name-asc">Nombre A → Z</option>
-              <option value="name-desc">Nombre Z → A</option>
-              <option value="birthday-asc">Nacimiento ↑</option>
-              <option value="birthday-desc">Nacimiento ↓</option>
-              <option value="country">País</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <section className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-        {filtered.map((author) => (
+      {/* Author cards grid */}
+      <section className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-5">
+        {filtered.map((author, i) => (
           <Link
             key={author.id}
             href={`/authors/${author.id}`}
-            className="bg-card-bg border border-card-border rounded-xl p-5 flex flex-col items-start gap-2 hover:border-accent/40 transition-colors"
+            className="relative block bg-card border border-card-border rounded-md px-5 pt-3.5 pb-10 no-underline shadow-[0_2px_0_var(--color-card-shadow),0_6px_14px_rgba(92,74,42,0.10)] hover:border-primary hover:-translate-y-[3px] transition-all"
           >
-            {author.photo ? (
-              <img
-                src={author.photo}
-                alt={author.name}
-                className="w-16 h-16 rounded-full object-cover border border-card-border"
-              />
-            ) : (
-              <div className="w-16 h-16 rounded-full border border-card-border bg-white flex items-center justify-center">
-                <svg className="w-7 h-7 text-muted opacity-50" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-                </svg>
-              </div>
-            )}
-            <div className="min-w-0">
-              <h3 className="text-sm font-semibold text-title leading-tight">
-                {author.name} {author.lastname}
-              </h3>
-              <p className="text-xs text-accent mt-0.5">
-                {author.countries}
-              </p>
-              <p className="text-xs text-muted mt-0.5">
-                {author.birthday && (
-                  <>
-                    {author.birthday}
-                    {author.death ? ` – ${author.death}` : ""}
-                  </>
-                )}
-              </p>
+            {/* Card header */}
+            <div className="flex justify-between items-center pb-2.5 border-b-2 border-terracotta-light mb-3">
+              <span className="font-mono text-[13px] text-text-muted">
+                N.º {String(i + 1).padStart(3, "0")}
+              </span>
+              {author.photo ? (
+                <img src={author.photo} alt={author.name} className="w-[34px] h-[34px] rounded-full object-cover border-2 border-primary" />
+              ) : (
+                <span className="w-[34px] h-[34px] border-2 border-primary rounded-full flex items-center justify-center font-mono text-[13px] text-primary -rotate-[8deg]">
+                  {getInitials(author.name, author.lastname)}
+                </span>
+              )}
             </div>
+
+            {/* Name */}
+            <h3 className="font-heading text-[19px] leading-[1.2] text-text min-h-[46px]">
+              {author.name} {author.lastname}
+            </h3>
+
+            {/* Info lines */}
+            <div className="font-body text-sm text-text border-b border-highlight py-[7px]">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-terracotta inline-block w-[46px]">País</span>
+              {" "}{author.countries || "—"}
+            </div>
+            <div className="font-body text-sm text-text border-b border-highlight py-[7px]">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-terracotta inline-block w-[46px]">Años</span>
+              {" "}{formatYears(author.birthday, author.death)}
+            </div>
+
+            {/* Paper hole */}
+            <span className="absolute left-1/2 bottom-3 w-3.5 h-3.5 -ml-[7px] rounded-full bg-background shadow-[inset_0_1px_2px_rgba(92,74,42,0.35)]" />
           </Link>
         ))}
       </section>
 
       {filtered.length === 0 && (
-        <p className="text-muted text-sm mt-4">No se encontraron autores.</p>
+        <p className="text-text-muted text-sm font-body mt-4">No se encontraron autores.</p>
       )}
     </>
   );

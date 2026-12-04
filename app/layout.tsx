@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Shadows_Into_Light } from "next/font/google";
+import { Caveat, Fraunces, Special_Elite, Inter } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const shadowsIntoLight = Shadows_Into_Light({
+const caveat = Caveat({
   variable: "--font-handwritten",
+  weight: "500",
+  subsets: ["latin"],
+});
+
+const fraunces = Fraunces({
+  variable: "--font-heading",
+  weight: "600",
+  subsets: ["latin"],
+});
+
+const specialElite = Special_Elite({
+  variable: "--font-mono",
   weight: "400",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
@@ -30,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${shadowsIntoLight.variable}`}>
+    <html lang="es" className={`${caveat.variable} ${fraunces.variable} ${specialElite.variable} ${inter.variable}`}>
       <body>
         <Navbar />
         {children}

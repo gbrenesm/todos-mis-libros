@@ -26,7 +26,7 @@ export default async function AuthorDetailPage({ params }: Props) {
   const fullName = `${author.name} ${author.lastname ?? ""}`.trim();
 
   return (
-    <main className="px-8 py-12 md:px-16 lg:px-24 max-w-5xl mx-auto">
+    <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
       <div className="flex flex-col md:flex-row gap-10 mb-12">
         <div className="shrink-0">
           {author.photo ? (

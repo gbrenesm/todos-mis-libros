@@ -1,57 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --color-accent: #104F55;
-  --color-card-bg: #FBF6EC;
-  --color-card-border: #E5E5E3;
-  --color-muted: #6B7280;
-  --color-quote-bg: #6B4E71;
-  --color-label: #8B5E3C;
-  --color-tag: #C8755A;
+  --color-background: #F5EFE0;
+  --color-foreground: #2C1A0E;
+  --color-card: #FBF6EC;
+  --color-card-border: #D9CEB0;
+  --color-card-shadow: #E3D8BE;
+  --color-highlight: #E8DDC4;
+
+  --color-primary: #1D4A44;
+  --color-primary-light: #E1F5EE;
+  --color-terracotta: #A8553B;
+  --color-terracotta-light: #C8755A;
+  --color-gold: #C4965A;
+  --color-brown: #8B5E3C;
+  --color-purple: #9F4A54;
+  --color-teal: #2A6F6B;
+
+  --color-text: #2C1A0E;
+  --color-text-muted: #6F5F47;
+  --color-text-warm: #5C4A2A;
   --color-tag-text: #FFF5F0;
-  --color-story-bg: #C4965A;
-  --color-story-title: #3D2200;
-  --color-story-desc: #5C3610;
-  --color-title: #2C1A0E;
-  --color-value: #2C1A0E;
-  --color-quote-text: #EDD9F5;
-  --color-quote-meta: #C9A8D9;
+
   --font-handwritten: var(--font-handwritten);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+  --font-body: var(--font-body);
 }
 
 @layer base {
-  :root {
-      --background: #F5EFDF;
-    --foreground: #1C1C1C;
-    --card-bg: #FBF6EC;
-    --card-border: #E5E5E3;
-    --muted: #6B7280;
-    --accent: #1D4A44;
-  }
-
   html {
     height: 100%;
     color-scheme: light;
     font-size: 16px;
-
-    @media (min-width: 1536px) {
-      font-size: 24px;
-    }
-
-    @media (min-width: 1920px) {
-      font-size: 28px;
-    }
-
-    @media (min-width: 2560px) {
-      font-size: 30px;
-    }
   }
 
   body {
     min-height: 100%;
-    color: var(--foreground);
-    background: var(--background);
-    font-family: Arial, Helvetica, sans-serif;
+    color: var(--color-text);
+    background: var(--color-background);
+    font-family: var(--font-body), Inter, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

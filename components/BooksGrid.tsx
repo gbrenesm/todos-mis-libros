@@ -30,6 +30,9 @@ const ratingOrder: Record<string, number> = {
   malo: 1,
 };
 
+const labelClass = "font-mono text-[11px] uppercase tracking-widest text-text-muted";
+const selectClass = "font-body text-sm text-text bg-background border border-card-border rounded-lg px-3 py-2.5 min-w-[150px]";
+
 export default function BooksGrid({ books, thisYear, favorites }: Props) {
   const [search, setSearch] = useState("");
   const [fictionFilter, setFictionFilter] = useState("");
@@ -144,172 +147,104 @@ export default function BooksGrid({ books, thisYear, favorites }: Props) {
 
   return (
     <>
-      <section className="grid grid-cols-3 gap-4 mb-8">
-        <div className="bg-card-bg border border-card-border rounded-xl p-5">
-          <p className="text-xs font-medium uppercase tracking-wide text-label">Este año</p>
-          <p className="text-3xl font-bold text-title mt-2">{thisYear}</p>
+      {/* Stats strip */}
+      <div className="flex bg-card border border-card-border rounded-xl mb-5">
+        <div className="flex-1 px-5 py-4 border-r border-dashed border-card-border">
+          <p className={labelClass}>Este año</p>
+          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{thisYear}</p>
         </div>
-        <div className="bg-card-bg border border-card-border rounded-xl p-5">
-          <p className="text-xs font-medium uppercase tracking-wide text-label">Favoritos</p>
-          <p className="text-3xl font-bold text-title mt-2">{favorites}</p>
+        <div className="flex-1 px-5 py-4 border-r border-dashed border-card-border">
+          <p className={labelClass}>Favoritos</p>
+          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{favorites}</p>
         </div>
-        <div className="bg-card-bg border border-card-border rounded-xl p-5">
-          <p className="text-xs font-medium uppercase tracking-wide text-label">Total</p>
-          <p className="text-3xl font-bold text-title mt-2">
+        <div className="flex-1 px-5 py-4">
+          <p className={labelClass}>Total</p>
+          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">
             {hasFilters ? `${filtered.length} / ${books.length}` : books.length}
           </p>
         </div>
-      </section>
-
-      <div className="relative mb-6">
-        <svg className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.3-4.3" />
-        </svg>
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Buscar por título o autor..."
-          className="w-full bg-card-bg border border-card-border rounded-xl pl-11 pr-5 py-4 text-sm"
-        />
       </div>
 
-      <div className="bg-card-bg border border-card-border rounded-xl p-6 mb-8">
-        <div className="flex flex-wrap gap-6">
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium uppercase tracking-wide text-label">Categoría</span>
-            <div className="flex">
-              <button
-                type="button"
-                onClick={() => setFictionFilter(fictionFilter === "ficcion" ? "" : "ficcion")}
-                className={`px-3 py-1.5 text-xs font-medium rounded-l-lg border border-card-border transition-colors ${fictionFilter === "ficcion" ? "bg-accent text-white border-accent" : "bg-white text-value"}`}
-              >
-                Ficción
-              </button>
-              <button
-                type="button"
-                onClick={() => setFictionFilter(fictionFilter === "no-ficcion" ? "" : "no-ficcion")}
-                className={`px-3 py-1.5 text-xs font-medium rounded-r-lg border border-l-0 border-card-border transition-colors ${fictionFilter === "no-ficcion" ? "bg-accent text-white border-accent" : "bg-white text-value"}`}
-              >
-                No ficc.
-              </button>
-            </div>
-          </div>
+      {/* Filters */}
+      <section className="bg-card border border-card-border rounded-xl p-5 mb-8 flex flex-wrap gap-4">
+        <label className="w-full flex flex-col gap-2">
+          <span className={labelClass}>Buscar</span>
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Título o autor…"
+            className={`${selectClass} w-full min-w-0`}
+          />
+        </label>
 
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium uppercase tracking-wide text-label">Tipo</span>
-            <select
-              value={bookTypeFilter}
-              onChange={(e) => setBookTypeFilter(e.target.value)}
-              className="bg-white border border-card-border rounded-lg px-3 pr-8 py-1.5 text-xs text-value"
-            >
-              <option value="">Todos</option>
-              <option value="novela">Novela</option>
-              <option value="cuentos">Cuentos</option>
-              <option value="ensayo">Ensayo</option>
-            </select>
-          </div>
+        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+          <span className={labelClass}>Tipo</span>
+          <select value={fictionFilter} onChange={(e) => setFictionFilter(e.target.value)} className={`${selectClass} min-w-0`}>
+            <option value="">Todos</option>
+            <option value="ficcion">Ficción</option>
+            <option value="no-ficcion">No ficción</option>
+          </select>
+        </label>
 
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium uppercase tracking-wide text-label">Año lectura</span>
-            <select
-              value={yearFilter}
-              onChange={(e) => setYearFilter(e.target.value)}
-              className="bg-white border border-card-border rounded-lg px-3 pr-8 py-1.5 text-xs text-value"
-            >
-              <option value="">Todos</option>
-              {readYears.map((y) => (
-                <option key={y} value={y}>{y}</option>
-              ))}
-            </select>
-          </div>
+        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+          <span className={labelClass}>Año de lectura</span>
+          <select value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} className={`${selectClass} min-w-0`}>
+            <option value="">Todos</option>
+            {readYears.map((y) => <option key={y} value={y}>{y}</option>)}
+          </select>
+        </label>
 
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium uppercase tracking-wide text-label">Primera edición</span>
-            <select
-              value={editionFilter}
-              onChange={(e) => setEditionFilter(e.target.value)}
-              className="bg-white border border-card-border rounded-lg px-3 pr-8 py-1.5 text-xs text-value"
-            >
-              <option value="">Todos</option>
-              {editionYears.map((y) => (
-                <option key={y} value={y}>{y}</option>
-              ))}
-            </select>
-          </div>
+        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+          <span className={labelClass}>Primera edición</span>
+          <select value={editionFilter} onChange={(e) => setEditionFilter(e.target.value)} className={`${selectClass} min-w-0`}>
+            <option value="">Todas</option>
+            {editionYears.map((y) => <option key={y} value={y}>{y}</option>)}
+          </select>
+        </label>
 
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium uppercase tracking-wide text-label">Calificación</span>
-            <select
-              value={ratingFilter}
-              onChange={(e) => setRatingFilter(e.target.value)}
-              className="bg-white border border-card-border rounded-lg px-3 pr-8 py-1.5 text-xs text-value"
-            >
-              <option value="">Todas</option>
-              <option value="preferido">Preferido</option>
-              <option value="muy bueno">Muy bueno</option>
-              <option value="bueno">Bueno</option>
-              <option value="más o menos">Más o menos</option>
-              <option value="malo">Malo</option>
-            </select>
-          </div>
+        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+          <span className={labelClass}>Calificación</span>
+          <select value={ratingFilter} onChange={(e) => setRatingFilter(e.target.value)} className={`${selectClass} min-w-0`}>
+            <option value="">Todas</option>
+            <option value="preferido">preferido</option>
+            <option value="muy bueno">muy bueno</option>
+            <option value="bueno">bueno</option>
+            <option value="más o menos">más o menos</option>
+            <option value="malo">malo</option>
+          </select>
+        </label>
 
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium uppercase tracking-wide text-label">Etiqueta</span>
-            <select
-              value={tagFilter}
-              onChange={(e) => setTagFilter(e.target.value)}
-              className="bg-white border border-card-border rounded-lg px-3 pr-8 py-1.5 text-xs text-value"
-            >
-              <option value="">Todas</option>
-              {allTags.map((t) => (
-                <option key={t} value={t}>{t}</option>
-              ))}
-            </select>
-          </div>
+        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+          <span className={labelClass}>Etiqueta</span>
+          <select value={tagFilter} onChange={(e) => setTagFilter(e.target.value)} className={`${selectClass} min-w-0`}>
+            <option value="">Todas</option>
+            {allTags.map((t) => <option key={t} value={t}>{t}</option>)}
+          </select>
+        </label>
 
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium uppercase tracking-wide text-label">Formato</span>
-            <select
-              value={formatFilter}
-              onChange={(e) => setFormatFilter(e.target.value)}
-              className="bg-white border border-card-border rounded-lg px-3 pr-8 py-1.5 text-xs text-value"
-            >
-              <option value="">Todos</option>
-              <option value="físico">Físico</option>
-              <option value="digital">Digital</option>
-              <option value="audiolibro">Audiolibro</option>
-            </select>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-medium uppercase tracking-wide text-label">Ordenar por</span>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="bg-white border border-card-border rounded-lg px-3 pr-8 py-1.5 text-xs text-value"
-            >
-              <option value="name-asc">Nombre A → Z</option>
-              <option value="name-desc">Nombre Z → A</option>
-              <option value="read-desc">Última lectura ↓</option>
-              <option value="read-asc">Última lectura ↑</option>
-              <option value="rating">Calificación</option>
-            </select>
-          </div>
-        </div>
+        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+          <span className={labelClass}>Ordenar</span>
+          <select value={sortBy} onChange={(e) => setSortBy(e.target.value as SortOption)} className={`${selectClass} min-w-0`}>
+            <option value="name-asc">Nombre A → Z</option>
+            <option value="name-desc">Nombre Z → A</option>
+            <option value="read-desc">Fecha de lectura ↓</option>
+            <option value="read-asc">Fecha de lectura ↑</option>
+            <option value="rating">Calificación</option>
+          </select>
+        </label>
 
         {hasActiveFilters && (
           <>
-            <hr className="border-card-border my-4" />
-            <div className="flex items-center justify-between">
+            <div className="w-full border-t border-dashed border-card-border" />
+            <div className="w-full flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="text-xs font-medium text-label">Activos:</span>
+                <span className={labelClass}>Activos:</span>
                 <div className="flex flex-wrap gap-2">
                   {activeFilters.map((f) => (
                     <span
                       key={f.label}
-                      className="bg-accent text-white text-xs font-medium rounded-full px-3 py-1 flex items-center gap-1.5"
+                      className="bg-primary text-primary-light font-mono text-[11px] rounded-full px-3 py-1 flex items-center gap-1.5"
                     >
                       {f.label}
                       <button type="button" onClick={f.clear} className="hover:opacity-70">×</button>
@@ -320,16 +255,17 @@ export default function BooksGrid({ books, thisYear, favorites }: Props) {
               <button
                 type="button"
                 onClick={clearAll}
-                className="text-xs text-tag underline hover:opacity-70"
+                className="text-[11px] font-mono text-terracotta underline hover:opacity-70"
               >
                 Limpiar todo
               </button>
             </div>
           </>
         )}
-      </div>
+      </section>
 
-      <section className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-4">
+      {/* Book grid */}
+      <section className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-[18px]">
         {visibleBooks.map((book) => (
           <BookCard key={book.id} book={book} />
         ))}
@@ -337,12 +273,12 @@ export default function BooksGrid({ books, thisYear, favorites }: Props) {
 
       {visibleCount < filtered.length && (
         <div ref={loaderRef} className="flex justify-center py-8">
-          <span className="text-sm text-muted">Cargando más libros...</span>
+          <span className="text-sm font-body text-text-muted">Cargando más libros…</span>
         </div>
       )}
 
       {filtered.length === 0 && (
-        <p className="text-muted text-sm mt-4">No se encontraron libros.</p>
+        <p className="text-text-muted text-sm font-body mt-4">No se encontraron libros.</p>
       )}
     </>
   );

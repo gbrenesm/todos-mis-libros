@@ -30,35 +30,39 @@ export default async function ChartsPage() {
     getChartsSummary(),
   ]);
 
+  const labelClass = "font-mono text-[11px] uppercase tracking-widest text-text-muted";
+
   return (
-    <main className="px-8 py-12 md:px-16 lg:px-24">
-      <h1 className="text-2xl font-bold text-title mb-8">Gráficos y estadísticas</h1>
+    <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
+      <p className={labelClass + " mb-2"}>Estadísticas de lectura</p>
+      <h1 className="font-heading text-[40px] leading-[1.1] text-text mb-8">Gráficos</h1>
 
-      <section className="grid grid-cols-3 gap-4 mb-8">
-        <div className="bg-card-bg border border-card-border rounded-xl p-5">
-          <p className="text-xs font-medium uppercase tracking-wide text-label">En biblioteca</p>
-          <p className="text-3xl font-bold text-title mt-2">{summary.totalBooks}</p>
+      {/* Stats strip */}
+      <div className="flex bg-card border border-card-border rounded-xl mb-8">
+        <div className="flex-1 px-5 py-4 border-r border-dashed border-card-border">
+          <p className={labelClass}>En biblioteca</p>
+          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{summary.totalBooks}</p>
         </div>
-        <div className="bg-card-bg border border-card-border rounded-xl p-5">
-          <p className="text-xs font-medium uppercase tracking-wide text-label">Lecturas totales</p>
-          <p className="text-3xl font-bold text-title mt-2">{summary.totalReadings}</p>
+        <div className="flex-1 px-5 py-4 border-r border-dashed border-card-border">
+          <p className={labelClass}>Lecturas totales</p>
+          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{summary.totalReadings}</p>
         </div>
-        <div className="bg-card-bg border border-card-border rounded-xl p-5">
-          <p className="text-xs font-medium uppercase tracking-wide text-label">Autorxs</p>
-          <p className="text-3xl font-bold text-title mt-2">{summary.totalAuthors}</p>
+        <div className="flex-1 px-5 py-4">
+          <p className={labelClass}>Autorxs</p>
+          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{summary.totalAuthors}</p>
         </div>
-      </section>
+      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
         <BarChartSection title="Libros por año de lectura" data={byYear} />
         <StackedBarChartSection title="Libros por calificación" data={byRating} colors={RATING_COLORS} />
-        <HorizontalBarChartSection title="Libros por país" data={byCountry} color="#C8755A" />
-        <HorizontalBarChartSection title="Libros por etiqueta" data={byTag} color="#6B4E71" />
+        <HorizontalBarChartSection title="Libros por país" data={byCountry} color="#1D4A44" />
+        <HorizontalBarChartSection title="Libros por etiqueta" data={byTag} color="#A8553B" />
         <StackedBarChartSection title="Libros por tipo" data={byType} colors={TYPE_COLORS} />
         <StackedBarChartSection title="Libros por formato" data={byFormat} colors={FORMAT_COLORS} />
         <HorizontalBarChartSection title="Libros por autor" data={byAuthor} color="#8B5E3C" />
         <StackedBarChartSection title="Ficción vs No ficción" data={byFiction} colors={FICTION_COLORS} />
-        <HorizontalBarChartSection title="Libros por editorial" data={byEditorial} color="#5B8C5A" />
+        <HorizontalBarChartSection title="Libros por editorial" data={byEditorial} color="#1D4A44" />
         <BarChartSection title="Libros por década de edición" data={byDecade} />
         <StackedBarChartSection title="Libros por género del autor" data={byGender} colors={GENDER_COLORS} />
       </div>

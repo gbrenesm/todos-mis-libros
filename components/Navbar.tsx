@@ -1,34 +1,51 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const tabs = [
+  { href: "/", label: "Libros" },
+  { href: "/quotes", label: "Citas" },
+  { href: "/authors", label: "Autorxs" },
+  { href: "/editorials", label: "Editoriales" },
+  { href: "/maps", label: "Mapas" },
+  { href: "/charts", label: "Gráficos" },
+];
 
 export default function Navbar() {
-  return (
-    <nav className="bg-accent text-white px-8 md:px-16 lg:px-24 py-5 flex items-center justify-between">
-      <Link href="/" className="text-xl font-handwritten hover:opacity-80 transition-opacity">
-        Todos mis libros
-      </Link>
+  const pathname = usePathname();
 
-      <ul className="flex gap-8">
-        <li>
-          <Link href="/authors" className="text-base font-medium hover:opacity-80 transition-opacity">
-            Autorxs
+  function isActive(href: string) {
+    if (href === "/") return pathname === "/";
+    return pathname.startsWith(href);
+  }
+
+  return (
+    <nav className="bg-background h-20 px-14 flex items-end justify-between border-b-4 border-double border-primary">
+      <div className="self-center">
+        <Link href="/" className="text-[32px] leading-none font-handwritten text-primary hover:opacity-80 transition-opacity">
+          Todos mis libros
+        </Link>
+        <p className="mt-0.5 font-mono text-[11px] uppercase tracking-widest text-text-muted">
+          Catálogo personal
+        </p>
+      </div>
+
+      <div className="flex gap-1.5 -mb-[4px]">
+        {tabs.map((tab) => (
+          <Link
+            key={tab.href}
+            href={tab.href}
+            className={`font-mono text-[13px] uppercase tracking-wide px-4 pt-2.5 pb-2 border border-b-0 rounded-t-lg transition-colors ${
+              isActive(tab.href)
+                ? "bg-primary text-primary-light border-primary pb-[11px]"
+                : "bg-highlight text-text-warm border-card-border hover:bg-card"
+            }`}
+          >
+            {tab.label}
           </Link>
-        </li>
-        <li>
-          <Link href="/editorials" className="text-base font-medium hover:opacity-80 transition-opacity">
-            Editoriales
-          </Link>
-        </li>
-        <li>
-          <Link href="/maps" className="text-base font-medium hover:opacity-80 transition-opacity">
-            Mapas
-          </Link>
-        </li>
-        <li>
-          <Link href="/charts" className="text-base font-medium hover:opacity-80 transition-opacity">
-            Gráficos
-          </Link>
-        </li>
-      </ul>
+        ))}
+      </div>
     </nav>
   );
 }

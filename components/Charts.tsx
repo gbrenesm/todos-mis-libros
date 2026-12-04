@@ -2,80 +2,66 @@
 
 type CountRow = { label: string; count: number };
 
+const cardClass = "bg-card border border-card-border rounded-lg p-[22px_26px_28px] shadow-[0_2px_0_var(--color-card-shadow),0_6px_14px_rgba(92,74,42,0.10)]";
+const titleClass = "font-heading text-xl text-text pb-3 border-b-2 border-terracotta-light mb-[18px]";
+
 const RATING_COLORS: Record<string, string> = {
-  bueno: "#104F55",
-  "muy bueno": "#C8755A",
-  preferido: "#C4965A",
-  "más o menos": "#D4C5A0",
-  malo: "#6B7280",
+  bueno: "#C4965A",
+  "muy bueno": "#1D4A44",
+  preferido: "#A8553B",
+  "más o menos": "#8B7B63",
+  malo: "#2C1A0E",
 };
 
 const TYPE_COLORS: Record<string, string> = {
-  novela: "#6B4E71",
+  novela: "#9F4A54",
   cuentos: "#C4965A",
-  ensayo: "#104F55",
+  ensayo: "#1D4A44",
 };
 
 const FORMAT_COLORS: Record<string, string> = {
   "físico": "#C8755A",
-  digital: "#104F55",
-  audiolibro: "#6B4E71",
+  digital: "#1D4A44",
+  audiolibro: "#9F4A54",
 };
 
 const FICTION_COLORS: Record<string, string> = {
-  "Ficción": "#C8755A",
-  "No ficción": "#104F55",
+  "Ficción": "#A8553B",
+  "No ficción": "#8B5E3C",
 };
 
 const GENDER_COLORS: Record<string, string> = {
-  mujer: "#6B4E71",
+  mujer: "#9F4A54",
   hombre: "#C4965A",
   "no definido": "#8B5E3C",
 };
 
-const TAG_COLORS = [
-  "#C8755A", "#6B4E71", "#104F55", "#C4965A", "#8B5E3C",
-  "#388697", "#1A936F", "#654597", "#E2711D", "#68B0AB",
-];
-
 export function BarChartSection({ title, data }: { title: string; data: CountRow[] }) {
   const maxCount = Math.max(...data.map((d) => d.count), 1);
-  const currentYear = "2026";
+  const currentYear = String(new Date().getFullYear());
 
   return (
-    <div className="bg-card-bg border border-card-border rounded-xl p-6">
-      <h3 className="text-base font-semibold text-title mb-6">{title}</h3>
-      <div className="flex items-end gap-1 h-40">
+    <div className={cardClass}>
+      <h3 className={titleClass}>{title}</h3>
+      <div className="flex items-end gap-2.5 h-[210px] border-b border-card-border">
         {data.map((d) => {
           const height = (d.count / maxCount) * 100;
-          const isCurrent = d.label === currentYear;
+          const isCurrent = d.label === currentYear || d.label === String(Number(currentYear) - 1);
           return (
-            <div
-              key={d.label}
-              className="flex-1 max-w-8 mx-auto rounded-t-sm relative group"
-              style={{
-                height: `${height}%`,
-                minHeight: d.count > 0 ? "4px" : "0",
-                backgroundColor: isCurrent ? "#104F55" : "#C8755A",
-              }}
-            >
-              <span className="absolute -top-6 left-1/2 -translate-x-1/2 bg-title text-white text-[10px] rounded px-1.5 py-0.5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                {d.count}
-              </span>
+            <div key={d.label} className="flex-1 flex flex-col items-center justify-end gap-1.5">
+              <span className="font-body text-xs font-medium text-text">{d.count}</span>
+              <div
+                className="w-full rounded-[3px_3px_0_0]"
+                style={{
+                  height: `${height}%`,
+                  minHeight: d.count > 0 ? "4px" : "0",
+                  backgroundColor: isCurrent ? "#A8553B" : "#1D4A44",
+                }}
+              />
+              <span className="font-body text-xs text-text-muted">{d.label}</span>
             </div>
           );
         })}
-      </div>
-      <div className="flex gap-1 mt-2">
-        {data.map((d) => (
-          <span
-            key={d.label}
-            className="flex-1 text-center text-[9px] text-muted"
-            style={d.label === currentYear ? { color: "#104F55", fontWeight: 700 } : {}}
-          >
-            {d.label}
-          </span>
-        ))}
       </div>
     </div>
   );
@@ -85,30 +71,30 @@ export function StackedBarChartSection({ title, data, colors }: { title: string;
   const total = data.reduce((sum, d) => sum + d.count, 0);
 
   return (
-    <div className="bg-card-bg border border-card-border rounded-xl p-6">
-      <h3 className="text-base font-semibold text-title mb-6">{title}</h3>
-      <div className="w-full h-8 rounded-full overflow-hidden flex">
+    <div className={cardClass}>
+      <h3 className={titleClass}>{title}</h3>
+      <div className="w-full h-[26px] rounded-full overflow-hidden flex mb-3.5">
         {data.map((d) => (
           <div
             key={d.label}
             style={{
-              width: `${(d.count / total) * 100}%`,
-              backgroundColor: colors[d.label] ?? "#6B7280",
+              flex: d.count,
+              backgroundColor: colors[d.label] ?? "#8B7B63",
             }}
           />
         ))}
       </div>
-      <div className="mt-4 flex flex-col gap-2">
+      <div className="flex flex-col">
         {data.map((d) => (
-          <div key={d.label} className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span
-                className="w-3 h-3 rounded-full"
-                style={{ backgroundColor: colors[d.label] ?? "#6B7280" }}
+          <div key={d.label} className="flex items-center justify-between py-2.5 border-b border-dashed border-card-border last:border-b-0">
+            <span className="flex items-center gap-2 font-body text-sm text-text">
+              <i
+                className="w-2.5 h-2.5 rounded-full inline-block"
+                style={{ backgroundColor: colors[d.label] ?? "#8B7B63" }}
               />
-              <span className="text-sm text-value">{d.label}</span>
-            </div>
-            <span className="text-sm font-semibold text-title">{d.count}</span>
+              {d.label}
+            </span>
+            <b className="font-body text-sm font-medium text-text">{d.count}</b>
           </div>
         ))}
       </div>
@@ -128,28 +114,23 @@ export function HorizontalBarChartSection({
   color?: string;
 }) {
   const maxCount = Math.max(...data.map((d) => d.count), 1);
+  const barColor = color ?? "#1D4A44";
 
   return (
-    <div className="bg-card-bg border border-card-border rounded-xl p-6">
-      <h3 className="text-base font-semibold text-title mb-4">{title}</h3>
+    <div className={cardClass}>
+      <h3 className={titleClass}>{title}</h3>
       <div className="flex flex-col gap-2.5">
-        {data.map((d, i) => {
-          const barColor = color ?? TAG_COLORS[i % TAG_COLORS.length];
+        {data.map((d) => {
           const width = (d.count / maxCount) * 100;
           return (
-            <div key={d.label} className="flex items-center gap-3">
-              <span className="text-xs text-value w-24 text-right shrink-0 truncate">
+            <div key={d.label} className="flex items-center gap-3 font-body text-[13px] text-text">
+              <span className="w-[120px] text-right text-text-muted shrink-0 truncate">
                 {d.label}
               </span>
-              <div className="flex-1 h-4 bg-white rounded-full overflow-hidden">
-                <div
-                  className="h-full rounded-full"
-                  style={{ width: `${width}%`, backgroundColor: barColor }}
-                />
-              </div>
-              <span className="text-xs font-semibold text-title w-8 text-right">
-                {d.count}
+              <span className="flex-1 h-2.5 bg-highlight rounded-full overflow-hidden">
+                <b className="block h-full rounded-full" style={{ width: `${width}%`, backgroundColor: barColor }} />
               </span>
+              <span className="w-7 font-medium">{d.count}</span>
             </div>
           );
         })}

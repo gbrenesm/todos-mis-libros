@@ -7,12 +7,19 @@ export default async function Home() {
   const thisYear = books.filter((b) => b.read_date?.some((d) => d.includes("2026"))).length;
 
   return (
-    <main className="mx-auto px-8 py-12 md:px-16 lg:px-24">
-      <header className="flex items-center justify-between mb-8">
-        <h1 className="text-2xl font-bold text-title">Mi biblioteca</h1>
+    <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
+      <header className="flex items-end justify-between mb-7">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-widest text-text-muted mb-2">
+            Registro general
+          </p>
+          <h1 className="font-heading text-[40px] leading-[1.1] text-text">
+            Mi biblioteca
+          </h1>
+        </div>
         <a
           href="/books/new"
-          className="bg-accent text-white rounded-lg px-6 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
+          className="bg-primary text-primary-light rounded-lg px-[22px] py-[13px] text-sm font-medium font-body hover:opacity-90 transition-opacity"
         >
           + Nuevo libro
         </a>
