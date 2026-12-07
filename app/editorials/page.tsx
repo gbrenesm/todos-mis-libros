@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { getEditorialsWithCountry } from "@/services/editorials";
+import { isAdmin } from "@/lib/auth";
 import EditorialsList from "@/components/EditorialsList";
 
 export default async function EditorialsPage() {
-  const editorials = await getEditorialsWithCountry();
+  const [editorials, admin] = await Promise.all([getEditorialsWithCountry(), isAdmin()]);
 
   return (
     <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
@@ -16,12 +17,14 @@ export default async function EditorialsPage() {
             Editoriales
           </h1>
         </div>
-        <Link
-          href="/editorials/new"
-          className="bg-primary text-primary-light rounded-lg px-[22px] py-[13px] text-sm font-medium font-body hover:opacity-90 transition-opacity"
-        >
-          + Nueva editorial
-        </Link>
+        {admin && (
+          <Link
+            href="/editorials/new"
+            className="bg-primary text-primary-light rounded-lg px-[22px] py-[13px] text-sm font-medium font-body hover:opacity-90 transition-opacity"
+          >
+            + Nueva editorial
+          </Link>
+        )}
       </header>
 
       <EditorialsList editorials={editorials} />

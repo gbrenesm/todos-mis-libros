@@ -10,9 +10,10 @@ type Props = {
   author: Author;
   countrys: Country[];
   countryIds: number[];
+  canEdit?: boolean;
 };
 
-export default function AuthorDetail({ author, countrys, countryIds }: Props) {
+export default function AuthorDetail({ author, countrys, countryIds, canEdit = false }: Props) {
   const [editing, setEditing] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [selectedCountries, setSelectedCountries] = useState<number[]>(countryIds);
@@ -213,14 +214,16 @@ export default function AuthorDetail({ author, countrys, countryIds }: Props) {
     <div className="flex flex-col gap-3 flex-1">
       <div className="flex items-start justify-between">
         <h1 className="text-3xl font-bold text-title">{fullName}</h1>
-        <button
-          type="button"
-          onClick={() => setEditing(true)}
-          className="bg-accent text-white rounded-md p-2 hover:opacity-90 transition-opacity"
-          aria-label="Editar autor"
-        >
-          <PencilIcon size={16} />
-        </button>
+        {canEdit && (
+          <button
+            type="button"
+            onClick={() => setEditing(true)}
+            className="bg-accent text-white rounded-md p-2 hover:opacity-90 transition-opacity"
+            aria-label="Editar autor"
+          >
+            <PencilIcon size={16} />
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm mt-2">

@@ -9,13 +9,14 @@ import PencilIcon from "@/components/PencilIcon";
 type Props = {
   bookId: string;
   quotes: Quote[];
+  canEdit?: boolean;
 };
 
 const labelClass = "font-mono text-[11px] uppercase tracking-widest text-text-muted";
 const inputClass = "font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 py-2.5";
 const btnPrimary = "bg-primary text-primary-light rounded-lg px-[18px] py-[11px] text-[13px] font-medium font-body hover:opacity-90 transition-opacity";
 
-export default function QuoteSection({ bookId, quotes }: Props) {
+export default function QuoteSection({ bookId, quotes, canEdit = false }: Props) {
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [contenido, setContenido] = useState("");
@@ -27,9 +28,11 @@ export default function QuoteSection({ bookId, quotes }: Props) {
           <p className={labelClass + " mb-1.5"}>Notas de lectura</p>
           <h2 className="font-heading text-[28px] text-text">Citas</h2>
         </div>
-        <button type="button" onClick={() => setShowForm(!showForm)} className={btnPrimary}>
-          {showForm ? "Cancelar" : "+ Agregar cita"}
-        </button>
+        {canEdit && (
+          <button type="button" onClick={() => setShowForm(!showForm)} className={btnPrimary}>
+            {showForm ? "Cancelar" : "+ Agregar cita"}
+          </button>
+        )}
       </div>
 
       {showForm && (
@@ -92,14 +95,16 @@ export default function QuoteSection({ bookId, quotes }: Props) {
                   className="font-heading text-[19px] leading-[1.55] text-text flex-1 prose prose-sm max-w-none"
                   dangerouslySetInnerHTML={{ __html: q.quote }}
                 />
-                <button
-                  type="button"
-                  onClick={() => setEditingId(q.id)}
-                  className="shrink-0 text-text-muted hover:text-text transition-colors"
-                  aria-label="Editar cita"
-                >
-                  <PencilIcon />
-                </button>
+                {canEdit && (
+                  <button
+                    type="button"
+                    onClick={() => setEditingId(q.id)}
+                    className="shrink-0 text-text-muted hover:text-text transition-colors"
+                    aria-label="Editar cita"
+                  >
+                    <PencilIcon />
+                  </button>
+                )}
               </div>
               <div className="flex gap-4 mt-3">
                 {q.pages && <span className={labelClass}>Página {q.pages}</span>}

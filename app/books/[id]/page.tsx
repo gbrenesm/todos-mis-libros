@@ -4,6 +4,7 @@ import { getBookById } from "@/services/books";
 import { getQuotesByBookId } from "@/services/quotes";
 import { getStorysByBookId } from "@/services/storys";
 import { getTags } from "@/services/tags";
+import { isAdmin } from "@/lib/auth";
 import BookDetail from "@/components/BookDetail";
 import QuoteSection from "@/components/QuoteSection";
 import StorySection from "@/components/StorySection";
@@ -31,10 +32,11 @@ export default async function BookDetailPage({ params }: Props) {
 
   if (!book) notFound();
 
-  const [quotes, storys, allTags] = await Promise.all([
+  const [quotes, storys, allTags, admin] = await Promise.all([
     getQuotesByBookId(id),
     book.book_type === "cuentos" ? getStorysByBookId(id) : Promise.resolve([]),
     getTags(),
+    isAdmin(),
   ]);
 
   const coverColor = coverColors[hashCode(book.name) % coverColors.length];
@@ -68,14 +70,14 @@ export default async function BookDetailPage({ params }: Props) {
         )}
 
         {/* Detail card */}
-        <BookDetail book={book} allTags={allTags} />
+        <BookDetail book={book} allTags={allTags} canEdit={admin} />
       </div>
 
-      <QuoteSection bookId={id} quotes={quotes} />
+      <QuoteSection bookId={id} quotes={quotes} canEdit={admin} />
 
       {book.book_type === "cuentos" && (
         <div className="mt-12">
-          <StorySection bookId={id} storys={storys} />
+          <StorySection bookId={id} storys={storys} canEdit={admin} />
         </div>
       )}
     </main>

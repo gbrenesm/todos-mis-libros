@@ -43,7 +43,7 @@ const labelClass = "font-mono text-[11px] uppercase tracking-widest text-text-mu
 const inputClass = "font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 py-2";
 const selectInputClass = "font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 pr-10 py-2";
 
-export default function BookDetail({ book, allTags }: { book: BookDetailData; allTags: TagOption[] }) {
+export default function BookDetail({ book, allTags, canEdit = false }: { book: BookDetailData; allTags: TagOption[]; canEdit?: boolean }) {
   const [editing, setEditing] = useState(false);
   const [selectedTags, setSelectedTags] = useState<string[]>(
     book.tags ? book.tags.split(", ") : []
@@ -196,13 +196,15 @@ export default function BookDetail({ book, allTags }: { book: BookDetailData; al
             <p className="font-handwritten text-[26px] text-brown">{book.authors}</p>
           )}
         </div>
-        <button
-          type="button"
-          onClick={() => setEditing(true)}
-          className="bg-primary text-primary-light rounded-lg px-3.5 py-2.5 text-[13px] font-medium font-body hover:opacity-90 transition-opacity"
-        >
-          Editar ficha
-        </button>
+        {canEdit && (
+          <button
+            type="button"
+            onClick={() => setEditing(true)}
+            className="bg-primary text-primary-light rounded-lg px-3.5 py-2.5 text-[13px] font-medium font-body hover:opacity-90 transition-opacity"
+          >
+            Editar ficha
+          </button>
+        )}
       </div>
 
       {/* Fields grid */}

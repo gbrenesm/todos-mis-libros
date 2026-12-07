@@ -1,8 +1,9 @@
 import { getBooks } from "@/services/books";
+import { isAdmin } from "@/lib/auth";
 import BooksGrid from "@/components/BooksGrid";
 
 export default async function Home() {
-  const books = await getBooks();
+  const [books, admin] = await Promise.all([getBooks(), isAdmin()]);
   const favorites = books.filter((b) => b.rating === "preferido").length;
   const thisYear = books.filter((b) => b.read_date?.some((d) => d.includes("2026"))).length;
 
@@ -17,12 +18,14 @@ export default async function Home() {
             Mi biblioteca
           </h1>
         </div>
-        <a
-          href="/books/new"
-          className="bg-primary text-primary-light rounded-lg px-[22px] py-[13px] text-sm font-medium font-body hover:opacity-90 transition-opacity"
-        >
-          + Nuevo libro
-        </a>
+        {admin && (
+          <a
+            href="/books/new"
+            className="bg-primary text-primary-light rounded-lg px-[22px] py-[13px] text-sm font-medium font-body hover:opacity-90 transition-opacity"
+          >
+            + Nuevo libro
+          </a>
+        )}
       </header>
 
       <BooksGrid books={books} thisYear={thisYear} favorites={favorites} />

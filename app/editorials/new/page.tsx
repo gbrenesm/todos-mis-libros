@@ -1,7 +1,10 @@
+import { redirect } from "next/navigation";
 import { getCountrys } from "@/services/countrys";
+import { isAdmin } from "@/lib/auth";
 import EditorialForm from "@/components/EditorialForm";
 
 export default async function NewEditorialPage() {
+  if (!(await isAdmin())) redirect("/editorials");
   const countrys = await getCountrys();
 
   return (

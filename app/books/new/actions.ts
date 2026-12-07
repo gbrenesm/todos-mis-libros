@@ -3,8 +3,10 @@
 import { redirect } from "next/navigation";
 import { createBook } from "@/services/books";
 import { findOrCreateTag } from "@/services/tags";
+import { requireAuth } from "@/lib/auth";
 
 export async function createBookAction(formData: FormData) {
+  await requireAuth();
   const readDateRaw = formData.get("read_date") as string;
   const readDate = readDateRaw
     ? readDateRaw.split(",").map((d) => d.trim()).filter(Boolean)

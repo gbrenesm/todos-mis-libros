@@ -6,8 +6,10 @@ import { createQuote, updateQuote } from "@/services/quotes";
 import { createStory, updateStory } from "@/services/storys";
 import { updateBook, deleteBook } from "@/services/books";
 import { updateBookTags } from "@/services/tags";
+import { requireAuth } from "@/lib/auth";
 
 export async function createQuoteAction(formData: FormData) {
+  await requireAuth();
   const bookId = formData.get("book_id") as string;
   const quote = formData.get("quote") as string;
   const pages = (formData.get("pages") as string) || null;
@@ -18,6 +20,7 @@ export async function createQuoteAction(formData: FormData) {
 }
 
 export async function updateBookAction(formData: FormData) {
+  await requireAuth();
   const id = formData.get("id") as string;
   const readDateRaw = formData.get("read_date") as string;
   const readDate = readDateRaw
@@ -49,6 +52,7 @@ export async function updateBookAction(formData: FormData) {
 }
 
 export async function updateQuoteAction(formData: FormData) {
+  await requireAuth();
   const quoteId = formData.get("quote_id") as string;
   const bookId = formData.get("book_id") as string;
   const quote = formData.get("quote") as string;
@@ -60,12 +64,14 @@ export async function updateQuoteAction(formData: FormData) {
 }
 
 export async function deleteBookAction(formData: FormData) {
+  await requireAuth();
   const id = formData.get("id") as string;
   await deleteBook(id);
   redirect("/");
 }
 
 export async function createStoryAction(formData: FormData) {
+  await requireAuth();
   const bookId = formData.get("book_id") as string;
   const name = formData.get("name") as string;
   const description = (formData.get("description") as string) || null;
@@ -76,6 +82,7 @@ export async function createStoryAction(formData: FormData) {
 }
 
 export async function updateStoryAction(formData: FormData) {
+  await requireAuth();
   const storyId = formData.get("story_id") as string;
   const bookId = formData.get("book_id") as string;
   const name = formData.get("name") as string;

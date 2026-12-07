@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Caveat, Fraunces, Special_Elite, Inter } from "next/font/google";
+import { SessionProvider } from "next-auth/react";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
 
@@ -39,8 +40,10 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${caveat.variable} ${fraunces.variable} ${specialElite.variable} ${inter.variable}`}>
       <body>
-        <Navbar />
-        {children}
+        <SessionProvider>
+          <Navbar />
+          {children}
+        </SessionProvider>
       </body>
     </html>
   );

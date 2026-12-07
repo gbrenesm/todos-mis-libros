@@ -8,6 +8,7 @@ import type { Story } from "@/types/story";
 type Props = {
   bookId: string;
   storys: Story[];
+  canEdit?: boolean;
 };
 
 const ratingColors: Record<string, string> = {
@@ -22,7 +23,7 @@ const labelClass = "font-mono text-[11px] uppercase tracking-widest text-text-mu
 const inputClass = "font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 py-2.5";
 const btnPrimary = "bg-primary text-primary-light rounded-lg px-[18px] py-[11px] text-[13px] font-medium font-body hover:opacity-90 transition-opacity";
 
-export default function StorySection({ bookId, storys }: Props) {
+export default function StorySection({ bookId, storys, canEdit = false }: Props) {
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
 
@@ -33,9 +34,11 @@ export default function StorySection({ bookId, storys }: Props) {
           <p className={labelClass + " mb-1.5"}>Contenido</p>
           <h2 className="font-heading text-[28px] text-text">Cuentos / Relatos</h2>
         </div>
-        <button type="button" onClick={() => setShowForm(!showForm)} className={btnPrimary}>
-          {showForm ? "Cancelar" : "+ Agregar cuento"}
-        </button>
+        {canEdit && (
+          <button type="button" onClick={() => setShowForm(!showForm)} className={btnPrimary}>
+            {showForm ? "Cancelar" : "+ Agregar cuento"}
+          </button>
+        )}
       </div>
 
       {showForm && (
@@ -97,14 +100,16 @@ export default function StorySection({ bookId, storys }: Props) {
                     </p>
                   )}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setEditingId(s.id)}
-                  className="shrink-0 text-text-muted hover:text-text transition-colors"
-                  aria-label="Editar cuento"
-                >
-                  <PencilIcon />
-                </button>
+                {canEdit && (
+                  <button
+                    type="button"
+                    onClick={() => setEditingId(s.id)}
+                    className="shrink-0 text-text-muted hover:text-text transition-colors"
+                    aria-label="Editar cuento"
+                  >
+                    <PencilIcon />
+                  </button>
+                )}
               </div>
               <div className="flex items-center gap-1.5 mt-3 font-body text-[13px] font-medium text-text">
                 <i

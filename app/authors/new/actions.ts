@@ -2,8 +2,10 @@
 
 import { redirect } from "next/navigation";
 import { createAuthor } from "@/services/authors";
+import { requireAuth } from "@/lib/auth";
 
 export async function createAuthorAction(formData: FormData) {
+  await requireAuth();
   const countryIdsRaw = formData.getAll("country_ids") as string[];
   const countryIds = countryIdsRaw.length > 0
     ? countryIdsRaw.map(Number).filter((n) => !isNaN(n) && n > 0)

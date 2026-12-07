@@ -1,4 +1,6 @@
+import { redirect } from "next/navigation";
 import { getCountrys } from "@/services/countrys";
+import { isAdmin } from "@/lib/auth";
 import AuthorForm from "@/components/AuthorForm";
 
 type Props = {
@@ -6,6 +8,7 @@ type Props = {
 };
 
 export default async function NewAuthorPage({ searchParams }: Props) {
+  if (!(await isAdmin())) redirect("/authors");
   const countrys = await getCountrys();
   const { returnTo } = await searchParams;
 

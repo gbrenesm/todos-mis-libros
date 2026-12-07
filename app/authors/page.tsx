@@ -1,10 +1,11 @@
 import { getAuthors } from "@/services/authors";
 import { getCountrys } from "@/services/countrys";
+import { isAdmin } from "@/lib/auth";
 import AuthorsList from "@/components/AuthorsList";
 import Link from "next/link";
 
 export default async function AuthorsPage() {
-  const [authors, countrys] = await Promise.all([getAuthors(), getCountrys()]);
+  const [authors, countrys, admin] = await Promise.all([getAuthors(), getCountrys(), isAdmin()]);
 
   return (
     <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
@@ -17,12 +18,14 @@ export default async function AuthorsPage() {
             Fichero de autorxs
           </h1>
         </div>
-        <Link
-          href="/authors/new"
-          className="bg-primary text-primary-light rounded-lg px-[22px] py-[13px] text-sm font-medium font-body hover:opacity-90 transition-opacity"
-        >
-          + Nueva ficha
-        </Link>
+        {admin && (
+          <Link
+            href="/authors/new"
+            className="bg-primary text-primary-light rounded-lg px-[22px] py-[13px] text-sm font-medium font-body hover:opacity-90 transition-opacity"
+          >
+            + Nueva ficha
+          </Link>
+        )}
       </header>
 
       <AuthorsList authors={authors} countrys={countrys} />

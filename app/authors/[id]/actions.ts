@@ -3,14 +3,17 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { updateAuthor, deleteAuthor } from "@/services/authors";
+import { requireAuth } from "@/lib/auth";
 
 export async function deleteAuthorAction(formData: FormData) {
+  await requireAuth();
   const id = formData.get("id") as string;
   await deleteAuthor(id);
   redirect("/authors");
 }
 
 export async function updateAuthorAction(formData: FormData) {
+  await requireAuth();
   const id = formData.get("id") as string;
   const countryIdsRaw = formData.getAll("country_ids") as string[];
   const countryIds = countryIdsRaw.map(Number).filter((n) => !isNaN(n) && n > 0);
