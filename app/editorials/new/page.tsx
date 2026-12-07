@@ -1,0 +1,16 @@
+import { redirect } from "next/navigation";
+import { getCountrys } from "@/services/countrys";
+import { isAdmin } from "@/lib/auth";
+import EditorialForm from "@/components/EditorialForm";
+
+export default async function NewEditorialPage() {
+  if (!(await isAdmin())) redirect("/editorials");
+  const countrys = await getCountrys();
+
+  return (
+    <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
+      <h1 className="text-2xl font-bold mb-8">Nueva editorial</h1>
+      <EditorialForm countrys={countrys} />
+    </main>
+  );
+}
