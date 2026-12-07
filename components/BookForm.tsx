@@ -4,18 +4,19 @@ import { useState, useEffect } from "react";
 import { createBookAction } from "@/app/books/new/actions";
 import type { Editorial } from "@/types/editorial";
 import type { Author } from "@/types/author"
-import type { Tag } from "@/types/tag";
+
+type TagOption = { id: string; name: string };
 
 type BookFormProps = {
   editorials: Editorial[];
   authors: Author[];
-  tags: Tag[];
+  tags: TagOption[];
 };
 
 export default function BookForm({ editorials, authors, tags }: BookFormProps) {
   const [selectedAuthors, setSelectedAuthors] = useState<Author[]>([]);
   const [authorSearch, setAuthorSearch] = useState("");
-  const [selectedTags, setSelectedTags] = useState<Tag[]>([]);
+  const [selectedTags, setSelectedTags] = useState<TagOption[]>([]);
   const [tagSearch, setTagSearch] = useState("");
 
   useEffect(() => {
@@ -76,7 +77,7 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
     setSelectedAuthors(selectedAuthors.filter((a) => a.id !== id));
   }
 
-  function addTag(tag: Tag) {
+  function addTag(tag: TagOption) {
     setSelectedTags([...selectedTags, tag]);
     setTagSearch("");
   }
