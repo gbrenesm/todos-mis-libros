@@ -15,7 +15,7 @@ export default async function NewBookPage() {
 
   return (
     <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
-      <h1 className="text-2xl font-bold mb-8">Nuevo libro</h1>
+      <h1 className="font-heading text-2xl text-primary mb-8">Nuevo libro</h1>
       <BookForm editorials={editorials} authors={authors} tags={tags} />
     </main>
   );

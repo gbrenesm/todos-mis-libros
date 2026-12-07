@@ -13,6 +13,11 @@ type BookFormProps = {
   tags: TagOption[];
 };
 
+const labelClass = "font-mono text-[11px] uppercase tracking-widest text-text-muted";
+const inputClass = "font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 py-2.5 w-full";
+const selectClass = "font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 pr-10 py-2.5 w-full";
+const btnPrimary = "bg-primary text-primary-light rounded-lg px-[22px] py-[13px] text-sm font-medium font-body hover:opacity-90 transition-opacity";
+
 export default function BookForm({ editorials, authors, tags }: BookFormProps) {
   const [selectedAuthors, setSelectedAuthors] = useState<Author[]>([]);
   const [authorSearch, setAuthorSearch] = useState("");
@@ -61,13 +66,6 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
     );
   });
 
-  const filteredTags = tags.filter((t) => {
-    return (
-      t.name.toLowerCase().includes(tagSearch.toLowerCase()) &&
-      !selectedTags.some((s) => s.id === t.id)
-    );
-  });
-
   function addAuthor(author: Author) {
     setSelectedAuthors([...selectedAuthors, author]);
     setAuthorSearch("");
@@ -94,37 +92,22 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
   }
 
   return (
-    <form action={createBookAction} className="flex flex-col gap-5">
+    <form action={createBookAction} className="flex flex-col gap-5 bg-card border border-card-border rounded-xl p-7 shadow-[0_2px_0_var(--color-card-shadow),0_8px_18px_rgba(92,74,42,0.10)]">
       <div className="flex flex-col gap-1">
-        <label htmlFor="name" className="text-sm text-muted">
-          Título *
-        </label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          required
-          className="bg-card-bg border border-card-border rounded-lg px-5 py-3 text-sm"
-        />
+        <label htmlFor="name" className={labelClass}>Título *</label>
+        <input type="text" id="name" name="name" required className={inputClass} />
       </div>
+
+      {/* Autor(es) */}
       <div className="flex flex-col gap-1">
-        <label className="text-sm text-muted">Autor(es) *</label>
+        <label className={labelClass}>Autor(es) *</label>
 
         {selectedAuthors.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-2">
             {selectedAuthors.map((a) => (
-              <span
-                key={a.id}
-                className="bg-accent text-white text-xs rounded-full px-3 py-1 flex items-center gap-1"
-              >
+              <span key={a.id} className="font-mono text-xs text-tag-text bg-terracotta px-3.5 py-1.5 rounded-full flex items-center gap-1.5">
                 {a.name} {a.lastname}
-                <button
-                  type="button"
-                  onClick={() => removeAuthor(a.id)}
-                  className="ml-1 hover:opacity-70"
-                >
-                  x
-                </button>
+                <button type="button" onClick={() => removeAuthor(a.id)} className="hover:opacity-70">×</button>
               </span>
             ))}
           </div>
@@ -136,16 +119,16 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
             value={authorSearch}
             onChange={(e) => setAuthorSearch(e.target.value)}
             placeholder="Buscar autor..."
-            className="bg-card-bg border border-card-border rounded-lg px-5 py-3 text-sm w-full"
+            className={inputClass}
           />
           {authorSearch && (
-            <ul className="absolute z-10 top-full left-0 right-0 mt-1 bg-card-bg border border-card-border rounded-lg max-h-40 overflow-y-auto">
+            <ul className="absolute z-10 top-full left-0 right-0 mt-1 bg-card border border-card-border rounded-lg max-h-40 overflow-y-auto shadow-[0_6px_14px_rgba(92,74,42,0.15)]">
               {filteredAuthors.map((a) => (
                 <li key={a.id}>
                   <button
                     type="button"
                     onClick={() => addAuthor(a)}
-                    className="w-full text-left px-5 py-2 text-sm hover:bg-accent hover:text-white transition-colors"
+                    className="w-full text-left px-4 py-2.5 text-sm font-body text-text hover:bg-highlight transition-colors"
                   >
                     {a.name} {a.lastname}
                   </button>
@@ -156,9 +139,9 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
                   <button
                     type="button"
                     onClick={saveFormAndRedirect}
-                    className="w-full text-left px-5 py-2 text-sm hover:bg-accent hover:text-white transition-colors"
+                    className="w-full text-left px-4 py-2.5 text-sm font-body text-primary font-medium hover:bg-highlight transition-colors"
                   >
-                    Crear "{authorSearch}"
+                    + Crear "{authorSearch}"
                   </button>
                 </li>
               )}
@@ -173,64 +156,32 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
 
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col gap-1">
-          <label htmlFor="year" className="text-sm text-muted">
-            Primera edición *
-          </label>
-          <input
-            type="number"
-            id="year"
-            name="year"
-            required
-            className="bg-card-bg border border-card-border rounded-lg px-5 py-3 text-sm"
-          />
+          <label htmlFor="year" className={labelClass}>Primera edición *</label>
+          <input type="number" id="year" name="year" required className={inputClass} />
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor="editorial_id" className="text-sm text-muted">
-            Editorial *
-          </label>
-          <select
-            id="editorial_id"
-            name="editorial_id"
-            required
-            className="bg-card-bg border border-card-border rounded-lg px-5 pr-10 py-3 text-sm"
-          >
+          <label htmlFor="editorial_id" className={labelClass}>Editorial *</label>
+          <select id="editorial_id" name="editorial_id" required className={selectClass}>
             <option value="">Seleccionar</option>
             {editorials.map((e) => (
-              <option key={e.id} value={e.id}>
-                {e.name}
-              </option>
+              <option key={e.id} value={e.id}>{e.name}</option>
             ))}
           </select>
         </div>
       </div>
-      
+
       <div className="grid grid-cols-3 gap-4">
         <div className="flex flex-col gap-1">
-          <label htmlFor="status" className="text-sm text-muted">
-            Estado
-          </label>
-          <select
-            id="status"
-            name="status"
-            defaultValue="leído"
-            className="bg-card-bg border border-card-border rounded-lg px-5 pr-10 py-3 text-sm"
-          >
+          <label htmlFor="status" className={labelClass}>Estado</label>
+          <select id="status" name="status" defaultValue="leído" className={selectClass}>
             <option value="por leer">Por leer</option>
             <option value="leyendo">Leyendo</option>
             <option value="leído">Leído</option>
           </select>
         </div>
-
         <div className="flex flex-col gap-1">
-          <label htmlFor="rating" className="text-sm text-muted">
-            Calificación
-          </label>
-          <select
-            id="rating"
-            name="rating"
-            defaultValue="bueno"
-            className="bg-card-bg border border-card-border rounded-lg px-5 pr-10 py-3 text-sm"
-          >
+          <label htmlFor="rating" className={labelClass}>Calificación</label>
+          <select id="rating" name="rating" defaultValue="bueno" className={selectClass}>
             <option value="preferido">Preferido</option>
             <option value="muy bueno">Muy bueno</option>
             <option value="bueno">Bueno</option>
@@ -238,17 +189,9 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
             <option value="malo">Malo</option>
           </select>
         </div>
-
         <div className="flex flex-col gap-1">
-          <label htmlFor="format" className="text-sm text-muted">
-            Formato
-          </label>
-          <select
-            id="format"
-            name="format"
-            defaultValue="físico"
-            className="bg-card-bg border border-card-border rounded-lg px-5 pr-10 py-3 text-sm"
-          >
+          <label htmlFor="format" className={labelClass}>Formato</label>
+          <select id="format" name="format" defaultValue="físico" className={selectClass}>
             <option value="físico">Físico</option>
             <option value="digital">Digital</option>
             <option value="audiolibro">Audiolibro</option>
@@ -258,76 +201,35 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
 
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col gap-1">
-          <label htmlFor="reading_times" className="text-sm text-muted">
-            Veces leído
-          </label>
-          <input
-            type="number"
-            id="reading_times"
-            name="reading_times"
-            defaultValue={1}
-            min={0}
-            className="bg-card-bg border border-card-border rounded-lg px-5 py-3 text-sm"
-          />
+          <label htmlFor="reading_times" className={labelClass}>Veces leído</label>
+          <input type="number" id="reading_times" name="reading_times" defaultValue={1} min={0} className={inputClass} />
         </div>
-
         <div className="flex flex-col gap-1">
-          <label htmlFor="read_date" className="text-sm text-muted">
-            Fechas de lectura
-          </label>
-          <input
-            type="text"
-            id="read_date"
-            name="read_date"
-            placeholder="2023-06, 2025-01"
-            className="bg-card-bg border border-card-border rounded-lg px-5 py-3 text-sm"
-          />
-          <span className="text-xs text-muted">Separadas por coma</span>
+          <label htmlFor="read_date" className={labelClass}>Fechas de lectura</label>
+          <input type="text" id="read_date" name="read_date" placeholder="2023-06, 2025-01" className={inputClass} />
+          <span className="font-body text-xs text-text-muted">Separadas por coma</span>
         </div>
       </div>
 
       <div className="grid grid-cols-3 gap-4">
-        
         <div className="flex flex-col gap-1">
-          <label htmlFor="fiction" className="text-sm text-muted">
-            Ficción
-          </label>
-          <select
-            id="fiction"
-            name="fiction"
-            defaultValue="true"
-            className="bg-card-bg border border-card-border rounded-lg px-5 pr-10 py-3 text-sm"
-          >
+          <label htmlFor="fiction" className={labelClass}>Ficción</label>
+          <select id="fiction" name="fiction" defaultValue="true" className={selectClass}>
             <option value="true">Sí</option>
             <option value="false">No</option>
           </select>
         </div>
-        
         <div className="flex flex-col gap-1">
-          <label htmlFor="book_type" className="text-sm text-muted">
-            Tipo de libro
-          </label>
-          <select
-            id="book_type"
-            name="book_type"
-            defaultValue="novela"
-            className="bg-card-bg border border-card-border rounded-lg px-5 pr-10 py-3 text-sm"
-          >
+          <label htmlFor="book_type" className={labelClass}>Tipo de libro</label>
+          <select id="book_type" name="book_type" defaultValue="novela" className={selectClass}>
             <option value="novela">Novela</option>
             <option value="cuentos">Cuentos</option>
             <option value="ensayo">Ensayo</option>
           </select>
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor="in_library" className="text-sm text-muted">
-            En biblioteca
-          </label>
-          <select
-            id="in_library"
-            name="in_library"
-            defaultValue="true"
-            className="bg-card-bg border border-card-border rounded-lg px-5 pr-10 py-3 text-sm"
-          >
+          <label htmlFor="in_library" className={labelClass}>En biblioteca</label>
+          <select id="in_library" name="in_library" defaultValue="true" className={selectClass}>
             <option value="true">Sí</option>
             <option value="false">No</option>
           </select>
@@ -336,48 +238,25 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
 
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col gap-1">
-          <label htmlFor="purchased_date" className="text-sm text-muted">
-            Año de compra
-          </label>
-          <input
-            type="number"
-            id="purchased_date"
-            name="purchased_date"
-            className="bg-card-bg border border-card-border rounded-lg px-5 py-3 text-sm"
-          />
+          <label htmlFor="purchased_date" className={labelClass}>Año de compra</label>
+          <input type="number" id="purchased_date" name="purchased_date" className={inputClass} />
         </div>
         <div className="flex flex-col gap-1">
-          
-          <label htmlFor="purchased_from" className="text-sm text-muted">
-            Comprado en o regalado por
-          </label>
-          <input
-            type="text"
-            id="purchased_from"
-            name="purchased_from"
-            className="bg-card-bg border border-card-border rounded-lg px-5 py-3 text-sm"
-          />
+          <label htmlFor="purchased_from" className={labelClass}>Comprado en o regalado por</label>
+          <input type="text" id="purchased_from" name="purchased_from" className={inputClass} />
         </div>
       </div>
 
+      {/* Tags */}
       <div className="flex flex-col gap-1">
-        <label className="text-sm text-muted">Tags</label>
+        <label className={labelClass}>Etiquetas</label>
 
         {selectedTags.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-2">
             {selectedTags.map((t) => (
-              <span
-                key={t.id}
-                className="bg-accent text-white text-xs rounded-full px-3 py-1 flex items-center gap-1"
-              >
+              <span key={t.id} className="font-mono text-xs text-tag-text bg-terracotta px-3.5 py-1.5 rounded-full flex items-center gap-1.5">
                 {t.name}
-                <button
-                  type="button"
-                  onClick={() => removeTag(t.id)}
-                  className="ml-1 hover:opacity-70"
-                >
-                  x
-                </button>
+                <button type="button" onClick={() => removeTag(t.id)} className="hover:opacity-70">×</button>
               </span>
             ))}
           </div>
@@ -391,9 +270,9 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
             if (tag) addTag(tag);
             e.target.value = "";
           }}
-          className="bg-card-bg border border-card-border rounded-lg px-5 pr-10 py-3 text-sm"
+          className={selectClass}
         >
-          <option value="">Agregar tag...</option>
+          <option value="">Agregar etiqueta...</option>
           {tags
             .filter((t) => !selectedTags.some((s) => s.id === t.id))
             .map((t) => (
@@ -401,7 +280,7 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
             ))}
         </select>
 
-        <div className="flex gap-2">
+        <div className="flex gap-2 mt-1">
           <input
             type="text"
             value={tagSearch}
@@ -412,15 +291,11 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
                 addNewTag();
               }
             }}
-            placeholder="Crear nueva tag..."
-            className="bg-card-bg border border-card-border rounded-lg px-5 py-3 text-sm flex-1"
+            placeholder="Crear nueva etiqueta..."
+            className={inputClass}
           />
           {tagSearch && (
-            <button
-              type="button"
-              onClick={addNewTag}
-              className="bg-accent text-white rounded-lg px-4 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
-            >
+            <button type="button" onClick={addNewTag} className={btnPrimary + " shrink-0"}>
               Crear
             </button>
           )}
@@ -430,21 +305,11 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
       </div>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor="cover" className="text-sm text-muted">
-          Portada (URL)
-        </label>
-        <input
-          type="url"
-          id="cover"
-          name="cover"
-          className="bg-card-bg border border-card-border rounded-lg px-5 py-3 text-sm"
-        />
+        <label htmlFor="cover" className={labelClass}>Portada (URL)</label>
+        <input type="url" id="cover" name="cover" className={inputClass} />
       </div>
 
-      <button
-        type="submit"
-        className="mt-4 bg-accent text-white rounded-lg px-6 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
-      >
+      <button type="submit" className={btnPrimary + " mt-2 self-start"}>
         Guardar libro
       </button>
     </form>

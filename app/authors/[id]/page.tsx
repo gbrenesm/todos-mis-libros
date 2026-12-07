@@ -38,8 +38,8 @@ export default async function AuthorDetailPage({ params }: Props) {
               className="w-40 h-40 object-cover rounded-full border border-card-border"
             />
           ) : (
-            <div className="w-40 h-40 bg-card-bg rounded-full border border-card-border flex items-center justify-center">
-              <span className="text-muted text-sm">Sin foto</span>
+            <div className="w-40 h-40 bg-card rounded-full border border-card-border flex items-center justify-center">
+              <span className="text-text-muted text-sm font-body">Sin foto</span>
             </div>
           )}
         </div>
@@ -59,7 +59,7 @@ export default async function AuthorDetailPage({ params }: Props) {
             ))}
           </div>
         ) : (
-          <p className="text-muted text-sm">No hay libros de este autor aún.</p>
+          <p className="text-text-muted text-sm font-body">No hay libros de este autor aún.</p>
         )}
       </section>
     </main>
