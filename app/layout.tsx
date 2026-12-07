@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import type { Metadata } from "next";
 import { Caveat, Fraunces, Special_Elite, Inter } from "next/font/google";
 import { SessionProvider } from "next-auth/react";
