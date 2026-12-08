@@ -42,20 +42,20 @@ export default function AuthorDetail({ author, countrys, countryIds, canEdit = f
               defaultValue={author.name}
               required
               placeholder="Nombre"
-              className="text-lg font-bold bg-card-bg border border-card-border rounded-lg px-4 py-2 flex-1 min-w-0"
+              className="text-lg font-bold font-body text-text bg-background border border-card-border rounded-lg px-4 py-2 flex-1 min-w-0"
             />
             <input
               type="text"
               name="lastname"
               defaultValue={author.lastname || ""}
               placeholder="Apellido"
-              className="text-lg font-bold bg-card-bg border border-card-border rounded-lg px-4 py-2 flex-1 min-w-0"
+              className="text-lg font-bold font-body text-text bg-background border border-card-border rounded-lg px-4 py-2 flex-1 min-w-0"
             />
           </div>
           <div className="flex gap-2 shrink-0">
             <button
               type="submit"
-              className="bg-accent text-white rounded-lg px-5 py-2 text-sm font-medium hover:opacity-90 transition-opacity"
+              className="bg-primary text-primary-light rounded-lg px-5 py-2 text-sm font-medium hover:opacity-90 transition-opacity"
             >
               Guardar
             </button>
@@ -71,12 +71,12 @@ export default function AuthorDetail({ author, countrys, countryIds, canEdit = f
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm mt-2">
           <div className="col-span-2 flex flex-col gap-2">
-            <label className="text-xs text-muted">Países</label>
+            <label className="font-mono text-[11px] uppercase tracking-widest text-text-muted">Países</label>
             <div className="flex flex-wrap gap-2">
               {selectedCountries.map((cid) => {
                 const country = countrys.find((c) => c.id === cid);
                 return (
-                  <span key={cid} className="bg-tag text-tag-text text-xs rounded-full px-3 py-1 flex items-center gap-1">
+                  <span key={cid} className="bg-terracotta text-tag-text text-xs rounded-full px-3 py-1 flex items-center gap-1">
                     {country?.name}
                     <button
                       type="button"
@@ -97,7 +97,7 @@ export default function AuthorDetail({ author, countrys, countryIds, canEdit = f
                 }
                 e.target.value = "";
               }}
-              className="bg-card-bg border border-card-border rounded-lg px-4 pr-10 py-2 text-sm"
+              className="font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 pr-10 py-2 text-sm"
             >
               <option value="">Agregar país...</option>
               {countrys
@@ -108,38 +108,38 @@ export default function AuthorDetail({ author, countrys, countryIds, canEdit = f
             </select>
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-xs text-muted">Ciudad</label>
+            <label className="font-mono text-[11px] uppercase tracking-widest text-text-muted">Ciudad</label>
             <input
               type="text"
               name="city"
               defaultValue={author.city || ""}
-              className="bg-card-bg border border-card-border rounded-lg px-4 py-2 text-sm"
+              className="font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 py-2 text-sm"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-xs text-muted">Nacimiento</label>
+            <label className="font-mono text-[11px] uppercase tracking-widest text-text-muted">Nacimiento</label>
             <input
               type="number"
               name="birthday"
               defaultValue={author.birthday || ""}
-              className="bg-card-bg border border-card-border rounded-lg px-4 py-2 text-sm"
+              className="font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 py-2 text-sm"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-xs text-muted">Muerte</label>
+            <label className="font-mono text-[11px] uppercase tracking-widest text-text-muted">Muerte</label>
             <input
               type="number"
               name="death"
               defaultValue={author.death || ""}
-              className="bg-card-bg border border-card-border rounded-lg px-4 py-2 text-sm"
+              className="font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 py-2 text-sm"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-xs text-muted">Género</label>
+            <label className="font-mono text-[11px] uppercase tracking-widest text-text-muted">Género</label>
             <select
               name="gender"
               defaultValue={author.gender}
-              className="bg-card-bg border border-card-border rounded-lg px-4 pr-10 py-2 text-sm"
+              className="font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 pr-10 py-2 text-sm"
             >
               <option value="mujer">Mujer</option>
               <option value="hombre">Hombre</option>
@@ -147,21 +147,21 @@ export default function AuthorDetail({ author, countrys, countryIds, canEdit = f
             </select>
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-xs text-muted">Nobel</label>
+            <label className="font-mono text-[11px] uppercase tracking-widest text-text-muted">Nobel</label>
             <input
               type="number"
               name="nobel_prize"
               defaultValue={author.nobel_prize || ""}
-              className="bg-card-bg border border-card-border rounded-lg px-4 py-2 text-sm"
+              className="font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 py-2 text-sm"
             />
           </div>
           <div className="col-span-2 flex flex-col gap-1">
-            <label className="text-xs text-muted">Foto (URL)</label>
+            <label className="font-mono text-[11px] uppercase tracking-widest text-text-muted">Foto (URL)</label>
             <input
               type="url"
               name="photo"
               defaultValue={author.photo || ""}
-              className="bg-card-bg border border-card-border rounded-lg px-4 py-2 text-sm"
+              className="font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 py-2 text-sm"
             />
           </div>
         </div>
@@ -180,9 +180,9 @@ export default function AuthorDetail({ author, countrys, countryIds, canEdit = f
 
       {showDeleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white rounded-xl p-6 max-w-sm w-full mx-4 shadow-lg">
+          <div className="bg-card rounded-xl p-6 max-w-sm w-full mx-4 shadow-lg border border-card-border">
             <h3 className="text-lg font-bold text-title mb-2">Eliminar autor</h3>
-            <p className="text-sm text-muted mb-6">
+            <p className="text-sm text-text-muted mb-6">
               ¿Estás seguro de que deseas eliminar a <strong>{fullName}</strong>? Esta acción no se puede deshacer.
             </p>
             <div className="flex justify-end gap-3">
@@ -218,7 +218,7 @@ export default function AuthorDetail({ author, countrys, countryIds, canEdit = f
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="bg-accent text-white rounded-md p-2 hover:opacity-90 transition-opacity"
+            className="bg-primary text-primary-light rounded-md p-2 hover:opacity-90 transition-opacity"
             aria-label="Editar autor"
           >
             <PencilIcon size={16} />

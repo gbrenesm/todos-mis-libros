@@ -19,7 +19,7 @@ export default async function EditorialDetailPage({ params }: Props) {
     <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
       <div className="mb-8">
         <h1 className="text-2xl font-bold">{editorial.name}</h1>
-        <p className="text-sm text-muted mt-1">{editorial.country}</p>
+        <p className="text-sm text-text-muted mt-1">{editorial.country}</p>
       </div>
 
       <section>
@@ -34,7 +34,7 @@ export default async function EditorialDetailPage({ params }: Props) {
             ))}
           </div>
         ) : (
-          <p className="text-muted text-sm">No hay libros de esta editorial aún.</p>
+          <p className="text-text-muted text-sm">No hay libros de esta editorial aún.</p>
         )}
       </section>
     </main>
