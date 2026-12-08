@@ -69,9 +69,44 @@ export async function getAuthorsByCountryAndGender() {
     FROM authors a
     JOIN author_countries ac ON ac.author_id = a.id
     JOIN countrys c ON ac.country_id = c.id
+    JOIN book_authors ba ON ba.author_id = a.id
+    JOIN books b ON b.id = ba.book_id AND b.deleted_at IS NULL AND b.status != 'por leer'
     WHERE a.deleted_at IS NULL AND c.name_en IS NOT NULL
     GROUP BY c.name_en, c.name, a.gender
     ORDER BY c.name_en
+  `;
+}
+
+export type MapAuthor = {
+  id: string;
+  name: string;
+  lastname: string | null;
+  photo: string | null;
+  gender: string;
+  country_en: string;
+  countries: string;
+  birthday: number | null;
+  death: number | null;
+  book_count: number;
+};
+
+export async function getAuthorsForMap() {
+  return await sql<MapAuthor[]>`
+    SELECT DISTINCT ON (a.id)
+      a.id, a.name, a.lastname, a.photo, a.gender,
+      c.name_en AS country_en,
+      STRING_AGG(DISTINCT c2.name, ', ') OVER (PARTITION BY a.id) AS countries,
+      a.birthday, a.death,
+      COUNT(DISTINCT b.id) OVER (PARTITION BY a.id)::int AS book_count
+    FROM authors a
+    JOIN book_authors ba ON ba.author_id = a.id
+    JOIN books b ON b.id = ba.book_id AND b.deleted_at IS NULL AND b.status != 'por leer'
+    JOIN author_countries ac ON ac.author_id = a.id
+    JOIN countrys c ON ac.country_id = c.id AND c.name_en IS NOT NULL
+    LEFT JOIN author_countries ac2 ON ac2.author_id = a.id
+    LEFT JOIN countrys c2 ON ac2.country_id = c2.id
+    WHERE a.deleted_at IS NULL
+    ORDER BY a.id
   `;
 }
 

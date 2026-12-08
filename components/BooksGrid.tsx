@@ -8,7 +8,8 @@ const PAGE_SIZE = 30;
 
 type Props = {
   books: Book[];
-  thisYear: number;
+  readTotal: number;
+  readThisYear: number;
   favorites: number;
 };
 
@@ -26,6 +27,7 @@ const ratingOrder: Record<string, number> = {
   preferido: 5,
   "muy bueno": 4,
   bueno: 3,
+  normal: 2.5,
   "más o menos": 2,
   malo: 1,
 };
@@ -33,18 +35,35 @@ const ratingOrder: Record<string, number> = {
 const labelClass = "font-mono text-[11px] uppercase tracking-widest text-text-muted";
 const selectClass = "font-body text-sm text-text bg-background border border-card-border rounded-lg px-3 py-2.5 min-w-[150px]";
 
-export default function BooksGrid({ books, thisYear, favorites }: Props) {
-  const [search, setSearch] = useState("");
-  const [fictionFilter, setFictionFilter] = useState("");
-  const [bookTypeFilter, setBookTypeFilter] = useState("");
-  const [ratingFilter, setRatingFilter] = useState("");
-  const [yearFilter, setYearFilter] = useState("");
-  const [editionFilter, setEditionFilter] = useState("");
-  const [tagFilter, setTagFilter] = useState("");
-  const [formatFilter, setFormatFilter] = useState("");
-  const [sortBy, setSortBy] = useState<SortOption>("read-desc");
+function loadFilters() {
+  try {
+    const saved = sessionStorage.getItem("booksGridFilters");
+    if (saved) return JSON.parse(saved);
+  } catch {}
+  return null;
+}
+
+export default function BooksGrid({ books, readTotal, readThisYear, favorites }: Props) {
+  const saved = useMemo(() => loadFilters(), []);
+  const [search, setSearch] = useState(saved?.search ?? "");
+  const [fictionFilter, setFictionFilter] = useState(saved?.fictionFilter ?? "");
+  const [bookTypeFilter, setBookTypeFilter] = useState(saved?.bookTypeFilter ?? "");
+  const [ratingFilter, setRatingFilter] = useState(saved?.ratingFilter ?? "");
+  const [yearFilter, setYearFilter] = useState(saved?.yearFilter ?? "");
+  const [editionFilter, setEditionFilter] = useState(saved?.editionFilter ?? "");
+  const [tagFilter, setTagFilter] = useState(saved?.tagFilter ?? "");
+  const [formatFilter, setFormatFilter] = useState(saved?.formatFilter ?? "");
+  const [statusFilter, setStatusFilter] = useState(saved?.statusFilter ?? "");
+  const [sortBy, setSortBy] = useState<SortOption>(saved?.sortBy ?? "read-desc");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const loaderRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    sessionStorage.setItem("booksGridFilters", JSON.stringify({
+      search, fictionFilter, bookTypeFilter, ratingFilter, yearFilter,
+      editionFilter, tagFilter, formatFilter, statusFilter, sortBy,
+    }));
+  }, [search, fictionFilter, bookTypeFilter, ratingFilter, yearFilter, editionFilter, tagFilter, formatFilter, statusFilter, sortBy]);
 
   const readYears = [...new Set(
     books.flatMap((b) => b.read_date?.map((d) => d.slice(0, 4)) ?? [])
@@ -68,6 +87,7 @@ export default function BooksGrid({ books, thisYear, favorites }: Props) {
       if (editionFilter && String(b.year) !== editionFilter) return false;
       if (tagFilter && !b.tags?.split(", ").includes(tagFilter)) return false;
       if (formatFilter && b.format !== formatFilter) return false;
+      if (statusFilter && b.status !== statusFilter) return false;
       const term = search.toLowerCase();
       return (
         b.name.toLowerCase().includes(term) ||
@@ -95,11 +115,11 @@ export default function BooksGrid({ books, thisYear, favorites }: Props) {
     });
 
     return result;
-  }, [books, fictionFilter, bookTypeFilter, ratingFilter, yearFilter, editionFilter, tagFilter, formatFilter, search, sortBy]);
+  }, [books, fictionFilter, bookTypeFilter, ratingFilter, yearFilter, editionFilter, tagFilter, formatFilter, statusFilter, search, sortBy]);
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [fictionFilter, bookTypeFilter, ratingFilter, yearFilter, editionFilter, tagFilter, formatFilter, search, sortBy]);
+  }, [fictionFilter, bookTypeFilter, ratingFilter, yearFilter, editionFilter, tagFilter, formatFilter, statusFilter, search, sortBy]);
 
   const loadMore = useCallback(() => {
     setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, filtered.length));
@@ -120,9 +140,10 @@ export default function BooksGrid({ books, thisYear, favorites }: Props) {
 
   const visibleBooks = filtered.slice(0, visibleCount);
 
-  const hasActiveFilters = fictionFilter || bookTypeFilter || ratingFilter || yearFilter || editionFilter || tagFilter || formatFilter || sortBy !== "read-desc";
+  const hasActiveFilters = fictionFilter || bookTypeFilter || ratingFilter || yearFilter || editionFilter || tagFilter || formatFilter || statusFilter || sortBy !== "read-desc";
 
   function clearAll() {
+    setSearch("");
     setFictionFilter("");
     setBookTypeFilter("");
     setRatingFilter("");
@@ -130,7 +151,9 @@ export default function BooksGrid({ books, thisYear, favorites }: Props) {
     setEditionFilter("");
     setTagFilter("");
     setFormatFilter("");
+    setStatusFilter("");
     setSortBy("read-desc");
+    sessionStorage.removeItem("booksGridFilters");
   }
 
   const activeFilters: { label: string; clear: () => void }[] = [];
@@ -141,17 +164,22 @@ export default function BooksGrid({ books, thisYear, favorites }: Props) {
   if (ratingFilter) activeFilters.push({ label: ratingFilter, clear: () => setRatingFilter("") });
   if (tagFilter) activeFilters.push({ label: tagFilter, clear: () => setTagFilter("") });
   if (formatFilter) activeFilters.push({ label: formatFilter, clear: () => setFormatFilter("") });
+  if (statusFilter) activeFilters.push({ label: statusFilter === "por leer" ? "Por leer" : "Leído", clear: () => setStatusFilter("") });
   if (sortBy !== "read-desc") activeFilters.push({ label: sortLabels[sortBy], clear: () => setSortBy("read-desc") });
 
-  const hasFilters = fictionFilter || bookTypeFilter || ratingFilter || yearFilter || editionFilter || tagFilter || formatFilter || search;
+  const hasFilters = fictionFilter || bookTypeFilter || ratingFilter || yearFilter || editionFilter || tagFilter || formatFilter || statusFilter || search;
 
   return (
     <>
       {/* Stats strip */}
       <div className="flex bg-card border border-card-border rounded-xl mb-5">
         <div className="flex-1 px-5 py-4 border-r border-dashed border-card-border">
+          <p className={labelClass}>Leídos</p>
+          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{readTotal}</p>
+        </div>
+        <div className="flex-1 px-5 py-4 border-r border-dashed border-card-border">
           <p className={labelClass}>Este año</p>
-          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{thisYear}</p>
+          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{readThisYear}</p>
         </div>
         <div className="flex-1 px-5 py-4 border-r border-dashed border-card-border">
           <p className={labelClass}>Favoritos</p>
@@ -188,6 +216,16 @@ export default function BooksGrid({ books, thisYear, favorites }: Props) {
         </label>
 
         <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+          <span className={labelClass}>Estado</span>
+          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={`${selectClass} min-w-0`}>
+            <option value="">Todos</option>
+            <option value="leído">Leído</option>
+            <option value="leyendo">Leyendo</option>
+            <option value="por leer">Por leer</option>
+          </select>
+        </label>
+
+        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
           <span className={labelClass}>Año de lectura</span>
           <select value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} className={`${selectClass} min-w-0`}>
             <option value="">Todos</option>
@@ -207,11 +245,12 @@ export default function BooksGrid({ books, thisYear, favorites }: Props) {
           <span className={labelClass}>Calificación</span>
           <select value={ratingFilter} onChange={(e) => setRatingFilter(e.target.value)} className={`${selectClass} min-w-0`}>
             <option value="">Todas</option>
-            <option value="preferido">preferido</option>
-            <option value="muy bueno">muy bueno</option>
-            <option value="bueno">bueno</option>
-            <option value="más o menos">más o menos</option>
-            <option value="malo">malo</option>
+            <option value="preferido">Preferido</option>
+            <option value="muy bueno">Muy bueno</option>
+            <option value="bueno">Bueno</option>
+            <option value="normal">Normal</option>
+            <option value="más o menos">Más o menos</option>
+            <option value="malo">Malo</option>
           </select>
         </label>
 

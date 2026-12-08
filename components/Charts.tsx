@@ -2,6 +2,10 @@
 
 type CountRow = { label: string; count: number };
 
+function cap(s: string) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 const cardClass = "bg-card border border-card-border rounded-lg p-[22px_26px_28px] shadow-[0_2px_0_var(--color-card-shadow),0_6px_14px_rgba(92,74,42,0.10)]";
 const titleClass = "font-heading text-xl text-text pb-3 border-b-2 border-terracotta-light mb-[18px]";
 
@@ -9,6 +13,7 @@ const RATING_COLORS: Record<string, string> = {
   bueno: "#C4965A",
   "muy bueno": "#1D4A44",
   preferido: "#A8553B",
+  normal: "#C8755A",
   "más o menos": "#8B7B63",
   malo: "#2C1A0E",
 };
@@ -17,6 +22,7 @@ const TYPE_COLORS: Record<string, string> = {
   novela: "#9F4A54",
   cuentos: "#C4965A",
   ensayo: "#1D4A44",
+  "poesía": "#8B5E3C",
 };
 
 const FORMAT_COLORS: Record<string, string> = {
@@ -28,6 +34,11 @@ const FORMAT_COLORS: Record<string, string> = {
 const FICTION_COLORS: Record<string, string> = {
   "Ficción": "#A8553B",
   "No ficción": "#8B5E3C",
+};
+
+const STATUS_COLORS: Record<string, string> = {
+  "Leídos": "#1D4A44",
+  "Por leer": "#C8755A",
 };
 
 const GENDER_COLORS: Record<string, string> = {
@@ -43,22 +54,24 @@ export function BarChartSection({ title, data }: { title: string; data: CountRow
   return (
     <div className={cardClass}>
       <h3 className={titleClass}>{title}</h3>
-      <div className="flex items-end gap-2.5 h-[210px] border-b border-card-border">
+      <div className="flex gap-2.5 h-[210px]">
         {data.map((d) => {
           const height = (d.count / maxCount) * 100;
           const isCurrent = d.label === currentYear || d.label === String(Number(currentYear) - 1);
           return (
-            <div key={d.label} className="flex-1 flex flex-col items-center justify-end gap-1.5">
-              <span className="font-body text-xs font-medium text-text">{d.count}</span>
-              <div
-                className="w-full rounded-[3px_3px_0_0]"
-                style={{
-                  height: `${height}%`,
-                  minHeight: d.count > 0 ? "4px" : "0",
-                  backgroundColor: isCurrent ? "#A8553B" : "#1D4A44",
-                }}
-              />
-              <span className="font-body text-xs text-text-muted">{d.label}</span>
+            <div key={d.label} className="flex-1 flex flex-col items-center gap-1">
+              <span className="font-body text-xs font-medium text-text shrink-0">{d.count}</span>
+              <div className="w-full flex-1 flex items-end border-b border-card-border">
+                <div
+                  className="w-full rounded-[3px_3px_0_0]"
+                  style={{
+                    height: `${height}%`,
+                    minHeight: d.count > 0 ? "4px" : "0",
+                    backgroundColor: isCurrent ? "#A8553B" : "#1D4A44",
+                  }}
+                />
+              </div>
+              <span className="font-body text-xs text-text-muted shrink-0">{cap(d.label)}</span>
             </div>
           );
         })}
@@ -92,7 +105,7 @@ export function StackedBarChartSection({ title, data, colors }: { title: string;
                 className="w-2.5 h-2.5 rounded-full inline-block"
                 style={{ backgroundColor: colors[d.label] ?? "#8B7B63" }}
               />
-              {d.label}
+              {cap(d.label)}
             </span>
             <b className="font-body text-sm font-medium text-text">{d.count}</b>
           </div>
@@ -102,7 +115,7 @@ export function StackedBarChartSection({ title, data, colors }: { title: string;
   );
 }
 
-export { RATING_COLORS, TYPE_COLORS, FORMAT_COLORS, FICTION_COLORS, GENDER_COLORS };
+export { RATING_COLORS, TYPE_COLORS, FORMAT_COLORS, FICTION_COLORS, GENDER_COLORS, STATUS_COLORS };
 
 export function HorizontalBarChartSection({
   title,
@@ -125,7 +138,7 @@ export function HorizontalBarChartSection({
           return (
             <div key={d.label} className="flex items-center gap-3 font-body text-[13px] text-text">
               <span className="w-[120px] text-right text-text-muted shrink-0 truncate">
-                {d.label}
+                {cap(d.label)}
               </span>
               <span className="flex-1 h-2.5 bg-highlight rounded-full overflow-hidden">
                 <b className="block h-full rounded-full" style={{ width: `${width}%`, backgroundColor: barColor }} />

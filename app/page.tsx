@@ -4,8 +4,10 @@ import BooksGrid from "@/components/BooksGrid";
 
 export default async function Home() {
   const [books, admin] = await Promise.all([getBooks(), isAdmin()]);
-  const favorites = books.filter((b) => b.rating === "preferido").length;
-  const thisYear = books.filter((b) => b.read_date?.some((d) => d.includes("2026"))).length;
+  const readBooks = books.filter((b) => b.status !== "por leer");
+  const readTotal = readBooks.length;
+  const readThisYear = readBooks.filter((b) => b.read_date?.some((d) => d.startsWith(String(new Date().getFullYear())))).length;
+  const favorites = readBooks.filter((b) => b.rating === "preferido").length;
 
   return (
     <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
@@ -28,7 +30,7 @@ export default async function Home() {
         )}
       </header>
 
-      <BooksGrid books={books} thisYear={thisYear} favorites={favorites} />
+      <BooksGrid books={books} readTotal={readTotal} readThisYear={readThisYear} favorites={favorites} />
     </main>
   );
 }

@@ -10,12 +10,13 @@ import {
   getBooksByDecade,
   getBooksByAuthorGender,
   getBooksByEditorial,
+  getBooksByStatus,
   getChartsSummary,
 } from "@/services/charts";
-import { BarChartSection, StackedBarChartSection, HorizontalBarChartSection, RATING_COLORS, TYPE_COLORS, FORMAT_COLORS, FICTION_COLORS, GENDER_COLORS } from "@/components/Charts";
+import { BarChartSection, StackedBarChartSection, HorizontalBarChartSection, RATING_COLORS, TYPE_COLORS, FORMAT_COLORS, FICTION_COLORS, GENDER_COLORS, STATUS_COLORS } from "@/components/Charts";
 
 export default async function ChartsPage() {
-  const [byYear, byRating, byCountry, byTag, byType, byFormat, byAuthor, byFiction, byDecade, byGender, byEditorial, summary] = await Promise.all([
+  const [byYear, byRating, byCountry, byTag, byType, byFormat, byAuthor, byFiction, byDecade, byGender, byEditorial, byStatus, summary] = await Promise.all([
     getBooksByReadYear(),
     getBooksByRating(),
     getBooksByCountry(),
@@ -27,6 +28,7 @@ export default async function ChartsPage() {
     getBooksByDecade(),
     getBooksByAuthorGender(),
     getBooksByEditorial(),
+    getBooksByStatus(),
     getChartsSummary(),
   ]);
 
@@ -53,18 +55,23 @@ export default async function ChartsPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+      <div className="mb-7">
         <BarChartSection title="Libros por año de lectura" data={byYear} />
-        <StackedBarChartSection title="Libros por calificación" data={byRating} colors={RATING_COLORS} />
-        <HorizontalBarChartSection title="Libros por país" data={byCountry} color="#1D4A44" />
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
         <HorizontalBarChartSection title="Libros por etiqueta" data={byTag} color="#A8553B" />
+        <HorizontalBarChartSection title="Libros por país" data={byCountry} color="#1D4A44" />
+        <StackedBarChartSection title="Libros por calificación" data={byRating} colors={RATING_COLORS} />
+        <StackedBarChartSection title="Ficción vs no ficción" data={byFiction} colors={FICTION_COLORS} />
         <StackedBarChartSection title="Libros por tipo" data={byType} colors={TYPE_COLORS} />
         <StackedBarChartSection title="Libros por formato" data={byFormat} colors={FORMAT_COLORS} />
+        
         <HorizontalBarChartSection title="Libros por autor" data={byAuthor} color="#8B5E3C" />
-        <StackedBarChartSection title="Ficción vs No ficción" data={byFiction} colors={FICTION_COLORS} />
         <HorizontalBarChartSection title="Libros por editorial" data={byEditorial} color="#1D4A44" />
         <BarChartSection title="Libros por década de edición" data={byDecade} />
         <StackedBarChartSection title="Libros por género del autor" data={byGender} colors={GENDER_COLORS} />
+        <StackedBarChartSection title="Leídos vs por leer" data={byStatus} colors={STATUS_COLORS} />
       </div>
     </main>
   );

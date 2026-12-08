@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   ComposableMap,
   Geographies,
   Geography,
   ZoomableGroup,
 } from "react-simple-maps";
-import type { Book } from "@/types/book";
-import BookCard from "@/components/BookCard";
+import type { MapAuthor } from "@/services/authors";
 
 const GEO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
@@ -18,17 +18,12 @@ type CountryData = {
   count: number;
 };
 
-type MapBook = Book & {
-  country_en: string;
-  author_gender: string;
-};
-
 type AuthorsMapProps = {
   data: CountryData[];
   title: string;
   color: string;
   gradientSteps: string[];
-  books: MapBook[];
+  authors: MapAuthor[];
 };
 
 type Tooltip = {
@@ -38,7 +33,19 @@ type Tooltip = {
   count: number | undefined;
 };
 
-export default function AuthorsMap({ data, title, color, gradientSteps, books }: AuthorsMapProps) {
+function getInitials(name: string, lastname: string | null) {
+  const first = name.charAt(0).toUpperCase();
+  const second = (lastname ?? name.split(" ")[1] ?? "").charAt(0).toUpperCase();
+  return `${first}${second}`;
+}
+
+function formatYears(birthday: number | null, death: number | null) {
+  if (!birthday) return "—";
+  if (death) return `${birthday} – ${death}`;
+  return String(birthday);
+}
+
+export default function AuthorsMap({ data, title, color, gradientSteps, authors }: AuthorsMapProps) {
   const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<Tooltip | null>(null);
   const maxCount = Math.max(...data.map((d) => d.count), 1);
@@ -58,24 +65,22 @@ export default function AuthorsMap({ data, title, color, gradientSteps, books }:
     ? data.find((d) => d.country === selectedCountry)?.countryEs
     : null;
 
-  const filteredBooks = selectedCountry
-    ? books.filter((b) => b.country_en === selectedCountry)
+  const filteredAuthors = selectedCountry
+    ? authors.filter((a) => a.country_en === selectedCountry)
     : [];
 
-  const uniqueBooks = filteredBooks.filter(
-    (b, i, arr) => arr.findIndex((x) => x.id === b.id) === i
+  const uniqueAuthors = filteredAuthors.filter(
+    (a, i, arr) => arr.findIndex((x) => x.id === a.id) === i
   );
 
   const topCountries = sorted.slice(0, 2);
 
   return (
     <div className="bg-card border border-card-border rounded-lg p-[22px_26px_28px] shadow-[0_2px_0_var(--color-card-shadow),0_6px_14px_rgba(92,74,42,0.10)]">
-      {/* Card title */}
       <h2 className="font-heading text-xl text-text pb-3 border-b-2 border-terracotta-light mb-[18px]">
         {title}
       </h2>
 
-      {/* Map */}
       <div
         className="relative h-[330px] rounded-md border border-card-border overflow-hidden"
         onMouseLeave={() => setTooltip(null)}
@@ -126,7 +131,6 @@ export default function AuthorsMap({ data, title, color, gradientSteps, books }:
           </ZoomableGroup>
         </ComposableMap>
 
-        {/* Tooltip */}
         {tooltip && (
           <div
             className="pointer-events-none absolute z-10 bg-text text-card font-body text-xs px-3 py-1.5 rounded-md shadow-lg whitespace-nowrap"
@@ -140,7 +144,6 @@ export default function AuthorsMap({ data, title, color, gradientSteps, books }:
         )}
       </div>
 
-      {/* Legend */}
       <div className="flex items-center gap-2 mt-3.5 mb-[18px] font-mono text-[11px] uppercase tracking-widest text-text-muted">
         <span>menos</span>
         {gradientSteps.map((bg) => (
@@ -149,7 +152,6 @@ export default function AuthorsMap({ data, title, color, gradientSteps, books }:
         <span>más</span>
       </div>
 
-      {/* Country pills */}
       {data.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {sorted.map((d) => {
@@ -178,15 +180,38 @@ export default function AuthorsMap({ data, title, color, gradientSteps, books }:
         </div>
       )}
 
-      {/* Books for selected country */}
-      {selectedCountry && uniqueBooks.length > 0 && (
+      {selectedCountry && uniqueAuthors.length > 0 && (
         <div className="mt-6 pt-4 border-t border-dashed border-card-border">
           <h3 className="font-heading text-lg text-text mb-3">
-            Libros — {selectedCountryEs}
+            Autorxs — {selectedCountryEs}
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-[18px]">
-            {uniqueBooks.map((book) => (
-              <BookCard key={book.id} book={book} />
+            {uniqueAuthors.map((author) => (
+              <Link
+                key={author.id}
+                href={`/authors/${author.id}`}
+                className="relative block bg-card border border-card-border rounded-md px-4 pt-3 pb-8 no-underline shadow-[0_2px_0_var(--color-card-shadow),0_6px_14px_rgba(92,74,42,0.10)] hover:border-primary hover:-translate-y-[3px] transition-all"
+              >
+                <div className="flex justify-between items-center pb-2 border-b-2 border-terracotta-light mb-2.5">
+                  <span className="font-mono text-[11px] text-text-muted">
+                    {author.book_count} {author.book_count === 1 ? "libro" : "libros"}
+                  </span>
+                  {author.photo ? (
+                    <img src={author.photo} alt={author.name} className="w-[30px] h-[30px] rounded-full object-cover border-2 border-primary" />
+                  ) : (
+                    <span className="w-[30px] h-[30px] border-2 border-primary rounded-full flex items-center justify-center font-mono text-[11px] text-primary -rotate-[8deg]">
+                      {getInitials(author.name, author.lastname)}
+                    </span>
+                  )}
+                </div>
+                <h4 className="font-heading text-[16px] leading-[1.2] text-text">
+                  {author.name} {author.lastname}
+                </h4>
+                <p className="font-body text-xs text-text-muted mt-1">
+                  {formatYears(author.birthday, author.death)}
+                </p>
+                <span className="absolute left-1/2 bottom-2 w-3 h-3 -ml-1.5 rounded-full bg-background shadow-[inset_0_1px_2px_rgba(92,74,42,0.35)]" />
+              </Link>
             ))}
           </div>
         </div>

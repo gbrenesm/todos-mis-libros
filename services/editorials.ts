@@ -48,3 +48,24 @@ export async function createEditorial(name: string, country_id: number) {
     RETURNING id
   `;
 }
+
+export async function updateEditorial(id: string, name: string, country_id: number) {
+  await sql`
+    UPDATE editorials SET name = ${name}, country_id = ${country_id}
+    WHERE id = ${id}
+  `;
+}
+
+export async function deleteEditorial(id: string) {
+  await sql`DELETE FROM editorials WHERE id = ${id}`;
+}
+
+export async function getEditorialWithCountryId(id: string) {
+  const rows = await sql<{ id: string; name: string; country_id: number; country: string }[]>`
+    SELECT e.id, e.name, e.country_id, c.name AS country
+    FROM editorials e
+    LEFT JOIN countrys c ON e.country_id = c.id
+    WHERE e.id = ${id}
+  `;
+  return rows[0] ?? null;
+}
