@@ -277,7 +277,7 @@ export async function getBooksWithAuthorCountryAndGender() {
     LEFT JOIN authors a2 ON ba2.author_id = a2.id
     LEFT JOIN tags_books tb ON tb.book_id = b.id
     LEFT JOIN tags t ON tb.tag_id = t.id
-    WHERE b.deleted_at IS NULL
+    WHERE b.deleted_at IS NULL AND b.status != 'por leer'
     GROUP BY b.id, e.name, c.name_en, a.gender
     ORDER BY b.name
   `;

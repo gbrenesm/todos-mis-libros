@@ -1,11 +1,10 @@
-import { getAuthorsByCountryAndGender } from "@/services/authors";
-import { getBooksWithAuthorCountryAndGender } from "@/services/books";
+import { getAuthorsByCountryAndGender, getAuthorsForMap } from "@/services/authors";
 import AuthorsMap from "@/components/AuthorsMap";
 
 export default async function MapsPage() {
-  const [data, booksData] = await Promise.all([
+  const [data, authorsData] = await Promise.all([
     getAuthorsByCountryAndGender(),
-    getBooksWithAuthorCountryAndGender(),
+    getAuthorsForMap(),
   ]);
 
   const womenByCountry = data
@@ -16,8 +15,8 @@ export default async function MapsPage() {
     .filter((d) => d.gender === "hombre")
     .map((d) => ({ country: d.country, countryEs: d.country_es, count: d.count }));
 
-  const womenBooks = booksData.filter((b) => b.author_gender === "mujer");
-  const menBooks = booksData.filter((b) => b.author_gender === "hombre");
+  const womenAuthors = authorsData.filter((a) => a.gender === "mujer");
+  const menAuthors = authorsData.filter((a) => a.gender === "hombre");
 
   return (
     <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
@@ -34,14 +33,14 @@ export default async function MapsPage() {
           title="Autoras"
           color="#9F4A54"
           gradientSteps={["#F2D5D9", "#D4949B", "#B96B74", "#9F4A54", "#6B2A32"]}
-          books={womenBooks}
+          authors={womenAuthors}
         />
         <AuthorsMap
           data={menByCountry}
           title="Autores"
           color="#8B5E3C"
           gradientSteps={["#F5DFC0", "#D9B27C", "#C4965A", "#8B5E3C", "#5C3610"]}
-          books={menBooks}
+          authors={menAuthors}
         />
       </div>
     </main>

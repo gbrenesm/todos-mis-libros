@@ -95,6 +95,7 @@ export default function BookDetail({ book, allTags, canEdit = false }: { book: B
               { value: "preferido", label: "Preferido" },
               { value: "muy bueno", label: "Muy bueno" },
               { value: "bueno", label: "Bueno" },
+              { value: "normal", label: "Normal" },
               { value: "más o menos", label: "Más o menos" },
               { value: "malo", label: "Malo" },
             ]} />
@@ -116,6 +117,7 @@ export default function BookDetail({ book, allTags, canEdit = false }: { book: B
               { value: "novela", label: "Novela" },
               { value: "cuentos", label: "Cuentos" },
               { value: "ensayo", label: "Ensayo" },
+              { value: "poesía", label: "Poesía" },
             ]} />
             <EditField label="Comprado en o regalado por" name="purchased_from" type="text" defaultValue={book.purchased_from || ""} />
             <div className="col-span-2 py-3 border-b border-dashed border-card-border">
@@ -212,9 +214,9 @@ export default function BookDetail({ book, allTags, canEdit = false }: { book: B
         <DetailField label="Editorial" value={book.editorial} />
         <DetailField label="Primera edición" value={String(book.year)} />
         <DetailField label="Estado" value={book.status} />
-        <DetailField label="Calificación" value={book.rating} dotColor={ratingColors[book.rating]} />
+        {book.status !== "por leer" && <DetailField label="Calificación" value={book.rating} dotColor={ratingColors[book.rating]} />}
         <DetailField label="Formato" value={book.format} />
-        <DetailField label="Veces leído" value={String(book.reading_times)} />
+        {book.status !== "por leer" && <DetailField label="Veces leído" value={String(book.reading_times)} />}
         <DetailField label="Ficción" value={book.fiction ? "Sí" : "No"} />
         <DetailField label="En biblioteca" value={book.in_library ? "Sí" : "No"} />
         <DetailField label="Cuentos o relatos" value={book.book_type === "cuentos" ? "Sí" : "No"} />

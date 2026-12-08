@@ -68,13 +68,15 @@ export default function BookCard({ book }: BookCardProps) {
         >
           {book.fiction ? "Ficción" : "No ficción"}
         </span>
-        <span className="flex items-center gap-1.5 font-body text-[13px] font-medium text-text">
-          <i
-            className="w-[9px] h-[9px] rounded-full inline-block"
-            style={{ background: ratingColors[book.rating] ?? "#8B7B63" }}
-          />
-          {book.rating}
-        </span>
+        {book.status !== "por leer" && (
+          <span className="flex items-center gap-1.5 font-body text-[13px] font-medium text-text">
+            <i
+              className="w-[9px] h-[9px] rounded-full inline-block"
+              style={{ background: ratingColors[book.rating] ?? "#8B7B63" }}
+            />
+            {book.rating.charAt(0).toUpperCase() + book.rating.slice(1)}
+          </span>
+        )}
       </div>
     </Link>
   );

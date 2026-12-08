@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
-import { getEditorialById } from "@/services/editorials";
+import { getEditorialWithCountryId } from "@/services/editorials";
 import { getBooksByEditorialId } from "@/services/books";
+import { getCountrys } from "@/services/countrys";
+import { isAdmin } from "@/lib/auth";
+import EditorialDetail from "@/components/EditorialDetail";
 import BookCard from "@/components/BookCard";
 
 type Props = {
@@ -9,21 +12,24 @@ type Props = {
 
 export default async function EditorialDetailPage({ params }: Props) {
   const { id } = await params;
-  const editorial = await getEditorialById(id);
+  const editorial = await getEditorialWithCountryId(id);
 
   if (!editorial) notFound();
 
-  const books = await getBooksByEditorialId(id);
+  const [books, countrys, admin] = await Promise.all([
+    getBooksByEditorialId(id),
+    getCountrys(),
+    isAdmin(),
+  ]);
 
   return (
     <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold">{editorial.name}</h1>
-        <p className="text-sm text-text-muted mt-1">{editorial.country}</p>
+        <EditorialDetail editorial={editorial} countrys={countrys} canEdit={admin} />
       </div>
 
       <section>
-        <h2 className="text-lg font-semibold mb-6">
+        <h2 className="font-heading text-lg text-primary mb-6">
           Libros ({books.length})
         </h2>
 
@@ -34,7 +40,7 @@ export default async function EditorialDetailPage({ params }: Props) {
             ))}
           </div>
         ) : (
-          <p className="text-text-muted text-sm">No hay libros de esta editorial aún.</p>
+          <p className="text-text-muted text-sm font-body">No hay libros de esta editorial aún.</p>
         )}
       </section>
     </main>

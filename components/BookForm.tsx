@@ -23,6 +23,8 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
   const [authorSearch, setAuthorSearch] = useState("");
   const [selectedTags, setSelectedTags] = useState<TagOption[]>([]);
   const [tagSearch, setTagSearch] = useState("");
+  const [status, setStatus] = useState("leído");
+  const isRead = status !== "por leer";
 
   useEffect(() => {
     const saved = sessionStorage.getItem("bookFormDraft");
@@ -170,25 +172,28 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className={`grid gap-4 ${isRead ? "grid-cols-3" : "grid-cols-2"}`}>
         <div className="flex flex-col gap-1">
           <label htmlFor="status" className={labelClass}>Estado</label>
-          <select id="status" name="status" defaultValue="leído" className={selectClass}>
+          <select id="status" name="status" value={status} onChange={(e) => setStatus(e.target.value)} className={selectClass}>
             <option value="por leer">Por leer</option>
             <option value="leyendo">Leyendo</option>
             <option value="leído">Leído</option>
           </select>
         </div>
-        <div className="flex flex-col gap-1">
-          <label htmlFor="rating" className={labelClass}>Calificación</label>
-          <select id="rating" name="rating" defaultValue="bueno" className={selectClass}>
-            <option value="preferido">Preferido</option>
-            <option value="muy bueno">Muy bueno</option>
-            <option value="bueno">Bueno</option>
-            <option value="más o menos">Más o menos</option>
-            <option value="malo">Malo</option>
-          </select>
-        </div>
+        {isRead && (
+          <div className="flex flex-col gap-1">
+            <label htmlFor="rating" className={labelClass}>Calificación</label>
+            <select id="rating" name="rating" defaultValue="bueno" className={selectClass}>
+              <option value="preferido">Preferido</option>
+              <option value="muy bueno">Muy bueno</option>
+              <option value="bueno">Bueno</option>
+              <option value="normal">Normal</option>
+              <option value="más o menos">Más o menos</option>
+              <option value="malo">Malo</option>
+            </select>
+          </div>
+        )}
         <div className="flex flex-col gap-1">
           <label htmlFor="format" className={labelClass}>Formato</label>
           <select id="format" name="format" defaultValue="físico" className={selectClass}>
@@ -199,17 +204,19 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="reading_times" className={labelClass}>Veces leído</label>
-          <input type="number" id="reading_times" name="reading_times" defaultValue={1} min={0} className={inputClass} />
+      {isRead && (
+        <div className="grid grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="reading_times" className={labelClass}>Veces leído</label>
+            <input type="number" id="reading_times" name="reading_times" defaultValue={1} min={0} className={inputClass} />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="read_date" className={labelClass}>Fechas de lectura</label>
+            <input type="text" id="read_date" name="read_date" placeholder="2023-06, 2025-01" className={inputClass} />
+            <span className="font-body text-xs text-text-muted">Separadas por coma</span>
+          </div>
         </div>
-        <div className="flex flex-col gap-1">
-          <label htmlFor="read_date" className={labelClass}>Fechas de lectura</label>
-          <input type="text" id="read_date" name="read_date" placeholder="2023-06, 2025-01" className={inputClass} />
-          <span className="font-body text-xs text-text-muted">Separadas por coma</span>
-        </div>
-      </div>
+      )}
 
       <div className="grid grid-cols-3 gap-4">
         <div className="flex flex-col gap-1">
@@ -225,6 +232,7 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
             <option value="novela">Novela</option>
             <option value="cuentos">Cuentos</option>
             <option value="ensayo">Ensayo</option>
+            <option value="poesía">Poesía</option>
           </select>
         </div>
         <div className="flex flex-col gap-1">
@@ -248,7 +256,7 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
       </div>
 
       {/* Tags */}
-      <div className="flex flex-col gap-1">
+      {isRead && <div className="flex flex-col gap-1">
         <label className={labelClass}>Etiquetas</label>
 
         {selectedTags.length > 0 && (
@@ -302,7 +310,7 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
         </div>
 
         <input type="hidden" name="tags" value={selectedTags.map((t) => t.name).join(",")} />
-      </div>
+      </div>}
 
       <div className="flex flex-col gap-1">
         <label htmlFor="cover" className={labelClass}>Portada (URL)</label>
