@@ -29,13 +29,11 @@ export default function StorySection({ bookId, storys, canEdit = false }: Props)
 
   return (
     <section>
-      <div className="flex items-end justify-between mb-4">
-        <div>
-          <p className={labelClass + " mb-1.5"}>Contenido</p>
-          <h2 className="font-heading text-[28px] text-text">Cuentos / Relatos</h2>
-        </div>
+      <div className="mb-4">
+        <p className={labelClass + " mb-1.5"}>Contenido</p>
+        <h2 className="font-heading text-[28px] text-text">Cuentos / Relatos</h2>
         {canEdit && (
-          <button type="button" onClick={() => setShowForm(!showForm)} className={btnPrimary}>
+          <button type="button" onClick={() => setShowForm(!showForm)} className={btnPrimary + " w-full md:w-auto mt-3"}>
             {showForm ? "Cancelar" : "+ Agregar cuento"}
           </button>
         )}

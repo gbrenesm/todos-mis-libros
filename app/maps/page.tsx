@@ -31,8 +31,8 @@ export default async function MapsPage() {
         <AuthorsMap
           data={womenByCountry}
           title="Autoras"
-          color="#9F4A54"
-          gradientSteps={["#F2D5D9", "#D4949B", "#B96B74", "#9F4A54", "#6B2A32"]}
+          color="#373D20"
+          gradientSteps={["#D4D9C4", "#A3AC7A", "#6B7840", "#373D20", "#1E2210"]}
           authors={womenAuthors}
         />
         <AuthorsMap

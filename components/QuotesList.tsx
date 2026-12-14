@@ -54,6 +54,7 @@ export default function QuotesList({ quotes, books, authors }: Props) {
   const [authorFilter, setAuthorFilter] = useState("");
   const [locationFilter, setLocationFilter] = useState("");
   const [sort, setSort] = useState<SortOption>("random");
+  const [showFilters, setShowFilters] = useState(false);
 
   const [shuffled] = useState(() => shuffle(quotes));
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -111,50 +112,62 @@ export default function QuotesList({ quotes, books, authors }: Props) {
   return (
     <>
       {/* Filter card */}
-      <div className="bg-card border border-card-border rounded-xl p-5 mb-8 shadow-[0_2px_0_var(--color-card-shadow),0_6px_14px_rgba(92,74,42,0.08)]">
-        <p className={labelClass + " mb-2"}>Buscar en las citas</p>
-        <input
-          type="text"
-          placeholder="Palabra o frase..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="font-body text-sm text-text bg-background border border-card-border rounded-lg px-4 py-2.5 w-full mb-4"
-        />
-        <div className="flex flex-wrap gap-4">
-          <div className="flex flex-col gap-1">
-            <p className={labelClass}>Libro</p>
-            <select value={bookFilter} onChange={(e) => setBookFilter(e.target.value)} className={selectClass}>
+      <div className="bg-card border border-card-border rounded-xl p-4 md:p-5 mb-8 shadow-[0_2px_0_var(--color-card-shadow),0_6px_14px_rgba(92,74,42,0.08)]">
+        <div className="flex gap-3 items-end">
+          <label className="flex-1 flex flex-col gap-2">
+            <span className="hidden md:block"><span className={labelClass}>Buscar en las citas</span></span>
+            <input
+              type="text"
+              placeholder="Palabra o frase..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className={`${selectClass} w-full min-w-0`}
+            />
+          </label>
+          <button
+            type="button"
+            onClick={() => setShowFilters(!showFilters)}
+            className="md:hidden bg-primary text-primary-light rounded-lg px-4 py-2.5 font-mono text-[11px] uppercase tracking-widest whitespace-nowrap"
+          >
+            Filtros {showFilters ? "▲" : "▼"}
+          </button>
+        </div>
+
+        <div className={`${showFilters ? "flex" : "hidden"} md:flex flex-wrap gap-4 mt-4`}>
+          <label className="flex-1 min-w-[150px] flex flex-col gap-1">
+            <span className={labelClass}>Libro</span>
+            <select value={bookFilter} onChange={(e) => setBookFilter(e.target.value)} className={`${selectClass} min-w-0`}>
               <option value="">Todos los libros</option>
               {books.map((b) => (
                 <option key={b.id} value={b.id}>{b.name}</option>
               ))}
             </select>
-          </div>
-          <div className="flex flex-col gap-1">
-            <p className={labelClass}>Autorx</p>
-            <select value={authorFilter} onChange={(e) => setAuthorFilter(e.target.value)} className={selectClass}>
+          </label>
+          <label className="flex-1 min-w-[150px] flex flex-col gap-1">
+            <span className={labelClass}>Autorx</span>
+            <select value={authorFilter} onChange={(e) => setAuthorFilter(e.target.value)} className={`${selectClass} min-w-0`}>
               <option value="">Todxs</option>
               {authors.map((a) => (
                 <option key={a.id} value={a.id}>{a.name}</option>
               ))}
             </select>
-          </div>
-          <div className="flex flex-col gap-1">
-            <p className={labelClass}>Ubicación</p>
-            <select value={locationFilter} onChange={(e) => setLocationFilter(e.target.value)} className={selectClass}>
+          </label>
+          <label className="flex-1 min-w-[150px] flex flex-col gap-1">
+            <span className={labelClass}>Ubicación</span>
+            <select value={locationFilter} onChange={(e) => setLocationFilter(e.target.value)} className={`${selectClass} min-w-0`}>
               <option value="">Todas</option>
               <option value="libreta">En libreta</option>
               <option value="digital">Digital</option>
             </select>
-          </div>
-          <div className="flex flex-col gap-1">
-            <p className={labelClass}>Ordenar</p>
-            <select value={sort} onChange={(e) => setSort(e.target.value as SortOption)} className={selectClass}>
+          </label>
+          <label className="flex-1 min-w-[150px] flex flex-col gap-1">
+            <span className={labelClass}>Ordenar</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value as SortOption)} className={`${selectClass} min-w-0`}>
               {Object.entries(sortLabels).map(([k, v]) => (
                 <option key={k} value={k}>{v}</option>
               ))}
             </select>
-          </div>
+          </label>
         </div>
       </div>
 
@@ -163,7 +176,7 @@ export default function QuotesList({ quotes, books, authors }: Props) {
         {visible.map((q) => (
           <div
             key={q.id}
-            className="break-inside-avoid mb-5 bg-card border border-card-border border-l-[6px] border-l-purple rounded-xl px-6 pt-6 pb-5 shadow-[0_2px_0_var(--color-card-shadow),0_4px_10px_rgba(92,74,42,0.06)] relative"
+            className="break-inside-avoid mb-5 bg-card border border-card-border border-l-[6px] border-l-purple rounded-xl px-4 pt-5 pb-4 md:px-6 md:pt-6 md:pb-5 shadow-[0_2px_0_var(--color-card-shadow),0_4px_10px_rgba(92,74,42,0.06)] relative"
           >
             {/* Corner folds */}
             <span className="absolute top-2 left-2 w-3 h-3 border-t border-l border-card-border rounded-tl-sm opacity-50" />

@@ -49,32 +49,32 @@ const GENDER_COLORS: Record<string, string> = {
 
 export function BarChartSection({ title, data }: { title: string; data: CountRow[] }) {
   const maxCount = Math.max(...data.map((d) => d.count), 1);
-  const currentYear = String(new Date().getFullYear());
 
   return (
     <div className={cardClass}>
       <h3 className={titleClass}>{title}</h3>
-      <div className="flex gap-2.5 h-[210px]">
-        {data.map((d) => {
-          const height = (d.count / maxCount) * 100;
-          const isCurrent = d.label === currentYear || d.label === String(Number(currentYear) - 1);
-          return (
-            <div key={d.label} className="flex-1 flex flex-col items-center gap-1">
-              <span className="font-body text-xs font-medium text-text shrink-0">{d.count}</span>
-              <div className="w-full flex-1 flex items-end border-b border-card-border">
-                <div
-                  className="w-full rounded-[3px_3px_0_0]"
-                  style={{
-                    height: `${height}%`,
-                    minHeight: d.count > 0 ? "4px" : "0",
-                    backgroundColor: isCurrent ? "#A8553B" : "#1D4A44",
-                  }}
-                />
+      <div className="overflow-x-auto scrollbar-hide -mx-[26px] px-[26px]">
+        <div className="flex gap-2.5 h-[210px]" style={{ minWidth: data.length > 8 ? `${data.length * 44}px` : undefined }}>
+          {data.map((d) => {
+            const height = (d.count / maxCount) * 100;
+            return (
+              <div key={d.label} className="flex-1 flex flex-col items-center gap-1">
+                <span className="font-body text-xs font-medium text-text shrink-0">{d.count}</span>
+                <div className="w-full flex-1 flex items-end border-b border-card-border">
+                  <div
+                    className="w-full rounded-[3px_3px_0_0]"
+                    style={{
+                      height: `${height}%`,
+                      minHeight: d.count > 0 ? "4px" : "0",
+                      backgroundColor: "#1D4A44",
+                    }}
+                  />
+                </div>
+                <span className="font-body text-xs text-text-muted shrink-0">{cap(d.label)}</span>
               </div>
-              <span className="font-body text-xs text-text-muted shrink-0">{cap(d.label)}</span>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );
