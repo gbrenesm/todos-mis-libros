@@ -82,7 +82,7 @@ export default function AuthorsMap({ data, title, color, gradientSteps, authors 
       </h2>
 
       <div
-        className="relative h-[330px] rounded-md border border-card-border overflow-hidden"
+        className="relative aspect-[16/10] rounded-md border border-card-border overflow-hidden"
         onMouseLeave={() => setTooltip(null)}
       >
         <ComposableMap

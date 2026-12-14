@@ -35,23 +35,23 @@ export default async function ChartsPage() {
   const labelClass = "font-mono text-[11px] uppercase tracking-widest text-text-muted";
 
   return (
-    <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
+    <main className="px-4 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-8 md:pt-11 pb-16">
       <p className={labelClass + " mb-2"}>Estadísticas de lectura</p>
-      <h1 className="font-heading text-[40px] leading-[1.1] text-text mb-8">Gráficos</h1>
+      <h1 className="font-heading text-[32px] md:text-[40px] leading-[1.1] text-text mb-8">Gráficos</h1>
 
       {/* Stats strip */}
       <div className="flex bg-card border border-card-border rounded-xl mb-8">
-        <div className="flex-1 px-5 py-4 border-r border-dashed border-card-border">
+        <div className="flex-1 px-3 py-2.5 md:px-5 md:py-4 border-r border-dashed border-card-border">
           <p className={labelClass}>En biblioteca</p>
-          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{summary.totalBooks}</p>
+          <p className="font-heading text-2xl md:text-[34px] leading-[1.1] text-text mt-1">{summary.totalBooks}</p>
         </div>
-        <div className="flex-1 px-5 py-4 border-r border-dashed border-card-border">
+        <div className="flex-1 px-3 py-2.5 md:px-5 md:py-4 border-r border-dashed border-card-border">
           <p className={labelClass}>Lecturas totales</p>
-          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{summary.totalReadings}</p>
+          <p className="font-heading text-2xl md:text-[34px] leading-[1.1] text-text mt-1">{summary.totalReadings}</p>
         </div>
-        <div className="flex-1 px-5 py-4">
+        <div className="flex-1 px-3 py-2.5 md:px-5 md:py-4">
           <p className={labelClass}>Autorxs</p>
-          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{summary.totalAuthors}</p>
+          <p className="font-heading text-2xl md:text-[34px] leading-[1.1] text-text mt-1">{summary.totalAuthors}</p>
         </div>
       </div>
 

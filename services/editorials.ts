@@ -23,7 +23,7 @@ export async function getEditorials() {
 export async function getEditorialsWithCountry() {
   return await sql<EditorialWithCountry[]>`
     SELECT e.id, e.name, c.name AS country,
-      (SELECT b.cover FROM books b WHERE b.editorial_id = e.id ORDER BY b.created_at DESC LIMIT 1) AS last_cover
+      (SELECT b.cover FROM books b WHERE b.editorial_id = e.id AND b.deleted_at IS NULL ORDER BY (SELECT MAX(d) FROM unnest(b.read_date) d) DESC NULLS LAST, b.created_at DESC LIMIT 1) AS last_cover
     FROM editorials e
     LEFT JOIN countrys c ON e.country_id = c.id
     ORDER BY e.name
@@ -33,7 +33,7 @@ export async function getEditorialsWithCountry() {
 export async function getEditorialById(id: string) {
   const rows = await sql<EditorialWithCountry[]>`
     SELECT e.id, e.name, c.name AS country,
-      (SELECT b.cover FROM books b WHERE b.editorial_id = e.id ORDER BY b.created_at DESC LIMIT 1) AS last_cover
+      (SELECT b.cover FROM books b WHERE b.editorial_id = e.id AND b.deleted_at IS NULL ORDER BY (SELECT MAX(d) FROM unnest(b.read_date) d) DESC NULLS LAST, b.created_at DESC LIMIT 1) AS last_cover
     FROM editorials e
     LEFT JOIN countrys c ON e.country_id = c.id
     WHERE e.id = ${id}

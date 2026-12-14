@@ -167,117 +167,129 @@ export default function BooksGrid({ books, readTotal, readThisYear, favorites }:
   if (statusFilter) activeFilters.push({ label: statusFilter === "por leer" ? "Por leer" : "Leído", clear: () => setStatusFilter("") });
   if (sortBy !== "read-desc") activeFilters.push({ label: sortLabels[sortBy], clear: () => setSortBy("read-desc") });
 
+  const [showFilters, setShowFilters] = useState(false);
+
   const hasFilters = fictionFilter || bookTypeFilter || ratingFilter || yearFilter || editionFilter || tagFilter || formatFilter || statusFilter || search;
 
   return (
     <>
       {/* Stats strip */}
       <div className="flex bg-card border border-card-border rounded-xl mb-5">
-        <div className="flex-1 px-5 py-4 border-r border-dashed border-card-border">
+        <div className="flex-1 px-3 py-2.5 md:px-5 md:py-4 border-r border-dashed border-card-border">
           <p className={labelClass}>Leídos</p>
-          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{readTotal}</p>
+          <p className="font-heading text-2xl md:text-[34px] leading-[1.1] text-text mt-1">{readTotal}</p>
         </div>
-        <div className="flex-1 px-5 py-4 border-r border-dashed border-card-border">
+        <div className="flex-1 px-3 py-2.5 md:px-5 md:py-4 border-r border-dashed border-card-border">
           <p className={labelClass}>Este año</p>
-          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{readThisYear}</p>
+          <p className="font-heading text-2xl md:text-[34px] leading-[1.1] text-text mt-1">{readThisYear}</p>
         </div>
-        <div className="flex-1 px-5 py-4 border-r border-dashed border-card-border">
+        <div className="flex-1 px-3 py-2.5 md:px-5 md:py-4 border-r border-dashed border-card-border">
           <p className={labelClass}>Favoritos</p>
-          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">{favorites}</p>
+          <p className="font-heading text-2xl md:text-[34px] leading-[1.1] text-text mt-1">{favorites}</p>
         </div>
-        <div className="flex-1 px-5 py-4">
+        <div className="flex-1 px-3 py-2.5 md:px-5 md:py-4">
           <p className={labelClass}>Total</p>
-          <p className="font-heading text-[34px] leading-[1.1] text-text mt-1">
+          <p className="font-heading text-2xl md:text-[34px] leading-[1.1] text-text mt-1">
             {hasFilters ? `${filtered.length} / ${books.length}` : books.length}
           </p>
         </div>
       </div>
 
       {/* Filters */}
-      <section className="bg-card border border-card-border rounded-xl p-5 mb-8 flex flex-wrap gap-4">
-        <label className="w-full flex flex-col gap-2">
-          <span className={labelClass}>Buscar</span>
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Título o autor…"
-            className={`${selectClass} w-full min-w-0`}
-          />
-        </label>
+      <section className="bg-card border border-card-border rounded-xl p-4 md:p-5 mb-8">
+        <div className="flex gap-3 items-end">
+          <label className="flex-1 flex flex-col gap-2">
+            <span className={labelClass}>Buscar</span>
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Título o autor…"
+              className={`${selectClass} w-full min-w-0`}
+            />
+          </label>
+          <button
+            type="button"
+            onClick={() => setShowFilters(!showFilters)}
+            className="md:hidden bg-primary text-primary-light rounded-lg px-4 py-2.5 font-mono text-[11px] uppercase tracking-widest whitespace-nowrap"
+          >
+            Filtros {showFilters ? "▲" : "▼"}
+          </button>
+        </div>
 
-        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
-          <span className={labelClass}>Tipo</span>
-          <select value={fictionFilter} onChange={(e) => setFictionFilter(e.target.value)} className={`${selectClass} min-w-0`}>
-            <option value="">Todos</option>
-            <option value="ficcion">Ficción</option>
-            <option value="no-ficcion">No ficción</option>
-          </select>
-        </label>
+        <div className={`${showFilters ? "flex" : "hidden"} md:flex flex-wrap gap-4 mt-4`}>
+          <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+            <span className={labelClass}>Tipo</span>
+            <select value={fictionFilter} onChange={(e) => setFictionFilter(e.target.value)} className={`${selectClass} min-w-0`}>
+              <option value="">Todos</option>
+              <option value="ficcion">Ficción</option>
+              <option value="no-ficcion">No ficción</option>
+            </select>
+          </label>
 
-        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
-          <span className={labelClass}>Estado</span>
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={`${selectClass} min-w-0`}>
-            <option value="">Todos</option>
-            <option value="leído">Leído</option>
-            <option value="leyendo">Leyendo</option>
-            <option value="por leer">Por leer</option>
-          </select>
-        </label>
+          <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+            <span className={labelClass}>Estado</span>
+            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={`${selectClass} min-w-0`}>
+              <option value="">Todos</option>
+              <option value="leído">Leído</option>
+              <option value="leyendo">Leyendo</option>
+              <option value="por leer">Por leer</option>
+            </select>
+          </label>
 
-        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
-          <span className={labelClass}>Año de lectura</span>
-          <select value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} className={`${selectClass} min-w-0`}>
-            <option value="">Todos</option>
-            {readYears.map((y) => <option key={y} value={y}>{y}</option>)}
-          </select>
-        </label>
+          <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+            <span className={labelClass}>Año de lectura</span>
+            <select value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} className={`${selectClass} min-w-0`}>
+              <option value="">Todos</option>
+              {readYears.map((y) => <option key={y} value={y}>{y}</option>)}
+            </select>
+          </label>
 
-        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
-          <span className={labelClass}>Primera edición</span>
-          <select value={editionFilter} onChange={(e) => setEditionFilter(e.target.value)} className={`${selectClass} min-w-0`}>
-            <option value="">Todas</option>
-            {editionYears.map((y) => <option key={y} value={y}>{y}</option>)}
-          </select>
-        </label>
+          <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+            <span className={labelClass}>Primera edición</span>
+            <select value={editionFilter} onChange={(e) => setEditionFilter(e.target.value)} className={`${selectClass} min-w-0`}>
+              <option value="">Todas</option>
+              {editionYears.map((y) => <option key={y} value={y}>{y}</option>)}
+            </select>
+          </label>
 
-        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
-          <span className={labelClass}>Calificación</span>
-          <select value={ratingFilter} onChange={(e) => setRatingFilter(e.target.value)} className={`${selectClass} min-w-0`}>
-            <option value="">Todas</option>
-            <option value="preferido">Preferido</option>
-            <option value="muy bueno">Muy bueno</option>
-            <option value="bueno">Bueno</option>
-            <option value="normal">Normal</option>
-            <option value="más o menos">Más o menos</option>
-            <option value="malo">Malo</option>
-          </select>
-        </label>
+          <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+            <span className={labelClass}>Calificación</span>
+            <select value={ratingFilter} onChange={(e) => setRatingFilter(e.target.value)} className={`${selectClass} min-w-0`}>
+              <option value="">Todas</option>
+              <option value="preferido">Preferido</option>
+              <option value="muy bueno">Muy bueno</option>
+              <option value="bueno">Bueno</option>
+              <option value="normal">Normal</option>
+              <option value="más o menos">Más o menos</option>
+              <option value="malo">Malo</option>
+            </select>
+          </label>
 
-        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
-          <span className={labelClass}>Etiqueta</span>
-          <select value={tagFilter} onChange={(e) => setTagFilter(e.target.value)} className={`${selectClass} min-w-0`}>
-            <option value="">Todas</option>
-            {allTags.map((t) => <option key={t} value={t}>{t}</option>)}
-          </select>
-        </label>
+          <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+            <span className={labelClass}>Etiqueta</span>
+            <select value={tagFilter} onChange={(e) => setTagFilter(e.target.value)} className={`${selectClass} min-w-0`}>
+              <option value="">Todas</option>
+              {allTags.map((t) => <option key={t} value={t}>{t}</option>)}
+            </select>
+          </label>
 
-        <label className="flex-1 min-w-[150px] flex flex-col gap-2">
-          <span className={labelClass}>Ordenar</span>
-          <select value={sortBy} onChange={(e) => setSortBy(e.target.value as SortOption)} className={`${selectClass} min-w-0`}>
-            <option value="name-asc">Nombre A → Z</option>
-            <option value="name-desc">Nombre Z → A</option>
-            <option value="read-desc">Fecha de lectura ↓</option>
-            <option value="read-asc">Fecha de lectura ↑</option>
-            <option value="rating">Calificación</option>
-          </select>
-        </label>
+          <label className="flex-1 min-w-[150px] flex flex-col gap-2">
+            <span className={labelClass}>Ordenar</span>
+            <select value={sortBy} onChange={(e) => setSortBy(e.target.value as SortOption)} className={`${selectClass} min-w-0`}>
+              <option value="name-asc">Nombre A → Z</option>
+              <option value="name-desc">Nombre Z → A</option>
+              <option value="read-desc">Fecha de lectura ↓</option>
+              <option value="read-asc">Fecha de lectura ↑</option>
+              <option value="rating">Calificación</option>
+            </select>
+          </label>
+        </div>
 
         {hasActiveFilters && (
-          <>
-            <div className="w-full border-t border-dashed border-card-border" />
-            <div className="w-full flex items-center justify-between">
-              <div className="flex items-center gap-3">
+          <div className="mt-4 pt-4 border-t border-dashed border-card-border">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3 flex-wrap">
                 <span className={labelClass}>Activos:</span>
                 <div className="flex flex-wrap gap-2">
                   {activeFilters.map((f) => (
@@ -294,17 +306,17 @@ export default function BooksGrid({ books, readTotal, readThisYear, favorites }:
               <button
                 type="button"
                 onClick={clearAll}
-                className="text-[11px] font-mono text-terracotta underline hover:opacity-70"
+                className="text-[11px] font-mono text-terracotta underline hover:opacity-70 whitespace-nowrap ml-3"
               >
                 Limpiar todo
               </button>
             </div>
-          </>
+          </div>
         )}
       </section>
 
       {/* Book grid */}
-      <section className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-[18px]">
+      <section className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3 sm:gap-[18px]">
         {visibleBooks.map((book) => (
           <BookCard key={book.id} book={book} />
         ))}

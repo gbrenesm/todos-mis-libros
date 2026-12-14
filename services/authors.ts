@@ -92,21 +92,20 @@ export type MapAuthor = {
 
 export async function getAuthorsForMap() {
   return await sql<MapAuthor[]>`
-    SELECT DISTINCT ON (a.id)
+    SELECT
       a.id, a.name, a.lastname, a.photo, a.gender,
       c.name_en AS country_en,
-      STRING_AGG(DISTINCT c2.name, ', ') OVER (PARTITION BY a.id) AS countries,
+      (SELECT STRING_AGG(DISTINCT c2.name, ', ') FROM author_countries ac2 JOIN countrys c2 ON ac2.country_id = c2.id WHERE ac2.author_id = a.id) AS countries,
       a.birthday, a.death,
-      COUNT(DISTINCT b.id) OVER (PARTITION BY a.id)::int AS book_count
+      COUNT(DISTINCT b.id)::int AS book_count
     FROM authors a
     JOIN book_authors ba ON ba.author_id = a.id
     JOIN books b ON b.id = ba.book_id AND b.deleted_at IS NULL AND b.status != 'por leer'
     JOIN author_countries ac ON ac.author_id = a.id
     JOIN countrys c ON ac.country_id = c.id AND c.name_en IS NOT NULL
-    LEFT JOIN author_countries ac2 ON ac2.author_id = a.id
-    LEFT JOIN countrys c2 ON ac2.country_id = c2.id
     WHERE a.deleted_at IS NULL
-    ORDER BY a.id
+    GROUP BY a.id, a.name, a.lastname, a.photo, a.gender, c.name_en, a.birthday, a.death
+    ORDER BY a.name
   `;
 }
 

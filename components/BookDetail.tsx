@@ -51,7 +51,7 @@ export default function BookDetail({ book, allTags, canEdit = false }: { book: B
 
   if (editing) {
     return (
-      <div className="flex-1 bg-card border border-card-border rounded-lg p-7 shadow-[0_2px_0_var(--color-card-shadow),0_8px_18px_rgba(92,74,42,0.10)]">
+      <div className="flex-1 bg-card border border-card-border rounded-lg p-5 md:p-7 shadow-[0_2px_0_var(--color-card-shadow),0_8px_18px_rgba(92,74,42,0.10)]">
         <form
           action={async (formData) => {
             formData.set("tags", selectedTags.join(", "));
@@ -62,22 +62,20 @@ export default function BookDetail({ book, allTags, canEdit = false }: { book: B
         >
           <input type="hidden" name="id" value={book.id} />
 
-          <div className="flex items-start justify-between gap-5 pb-4 border-b-2 border-terracotta-light">
-            <div className="flex-1">
-              <input
-                type="text"
-                name="name"
-                defaultValue={book.name}
-                required
-                className={`${inputClass} w-full font-heading text-2xl`}
-              />
-              <p className="font-handwritten text-[26px] text-brown mt-1">{book.authors}</p>
-            </div>
-            <div className="flex gap-2">
-              <button type="submit" className="bg-primary text-primary-light rounded-lg px-3.5 py-2.5 text-[13px] font-medium font-body">
+          <div className="pb-4 border-b-2 border-terracotta-light">
+            <input
+              type="text"
+              name="name"
+              defaultValue={book.name}
+              required
+              className={`${inputClass} w-full font-heading text-2xl`}
+            />
+            <p className="font-handwritten text-[22px] md:text-[26px] text-brown mt-1">{book.authors}</p>
+            <div className="flex gap-2 mt-3">
+              <button type="submit" className="flex-1 md:flex-none bg-primary text-primary-light rounded-lg px-3.5 py-2.5 text-[13px] font-medium font-body">
                 Guardar
               </button>
-              <button type="button" onClick={() => setEditing(false)} className="border border-card-border rounded-lg px-3.5 py-2.5 text-[13px] font-medium font-body">
+              <button type="button" onClick={() => setEditing(false)} className="flex-1 md:flex-none border border-card-border rounded-lg px-3.5 py-2.5 text-[13px] font-medium font-body">
                 Cancelar
               </button>
             </div>
@@ -185,24 +183,22 @@ export default function BookDetail({ book, allTags, canEdit = false }: { book: B
   }
 
   return (
-    <div className="flex-1 relative bg-card border border-card-border rounded-lg px-9 pt-7 pb-9 shadow-[0_2px_0_var(--color-card-shadow),0_8px_18px_rgba(92,74,42,0.10)]">
+    <div className="flex-1 relative bg-card border border-card-border rounded-lg px-5 pt-5 pb-6 md:px-9 md:pt-7 md:pb-9 shadow-[0_2px_0_var(--color-card-shadow),0_8px_18px_rgba(92,74,42,0.10)]">
       {/* Header */}
-      <div className="flex justify-between items-start gap-5 pb-4 border-b-2 border-terracotta-light">
-        <div>
-          <h1 className="font-heading text-[34px] leading-[1.15] text-text">{book.name}</h1>
-          {book.author_id ? (
-            <Link href={`/authors/${book.author_id}`} className="font-handwritten text-[26px] text-brown hover:opacity-80 transition-opacity">
-              {book.authors}
-            </Link>
-          ) : (
-            <p className="font-handwritten text-[26px] text-brown">{book.authors}</p>
-          )}
-        </div>
+      <div className="pb-4 border-b-2 border-terracotta-light">
+        <h1 className="font-heading text-[28px] md:text-[34px] leading-[1.15] text-text">{book.name}</h1>
+        {book.author_id ? (
+          <Link href={`/authors/${book.author_id}`} className="font-handwritten text-[22px] md:text-[26px] text-brown hover:opacity-80 transition-opacity">
+            {book.authors}
+          </Link>
+        ) : (
+          <p className="font-handwritten text-[22px] md:text-[26px] text-brown">{book.authors}</p>
+        )}
         {canEdit && (
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="bg-primary text-primary-light rounded-lg px-3.5 py-2.5 text-[13px] font-medium font-body hover:opacity-90 transition-opacity"
+            className="w-full md:w-auto mt-3 bg-primary text-primary-light rounded-lg px-3.5 py-2.5 text-[13px] font-medium font-body hover:opacity-90 transition-opacity"
           >
             Editar ficha
           </button>
@@ -219,7 +215,7 @@ export default function BookDetail({ book, allTags, canEdit = false }: { book: B
         {book.status !== "por leer" && <DetailField label="Veces leído" value={String(book.reading_times)} />}
         <DetailField label="Ficción" value={book.fiction ? "Sí" : "No"} />
         <DetailField label="En biblioteca" value={book.in_library ? "Sí" : "No"} />
-        <DetailField label="Cuentos o relatos" value={book.book_type === "cuentos" ? "Sí" : "No"} />
+        <DetailField label="Tipo de libro" value={book.book_type} />
         {book.purchased_date && <DetailField label="Año de compra" value={String(book.purchased_date)} />}
         {book.purchased_from && <DetailField label="Comprado en o regalado por" value={book.purchased_from} />}
         {book.read_date && book.read_date.length > 0 && (
