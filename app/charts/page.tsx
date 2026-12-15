@@ -13,10 +13,12 @@ import {
   getBooksByStatus,
   getChartsSummary,
 } from "@/services/charts";
+import { getBooks } from "@/services/books";
 import { BarChartSection, StackedBarChartSection, HorizontalBarChartSection, RATING_COLORS, TYPE_COLORS, FORMAT_COLORS, FICTION_COLORS, GENDER_COLORS, STATUS_COLORS } from "@/components/Charts";
+import ChartExplorer from "@/components/ChartExplorer";
 
 export default async function ChartsPage() {
-  const [byYear, byRating, byCountry, byTag, byType, byFormat, byAuthor, byFiction, byDecade, byGender, byEditorial, byStatus, summary] = await Promise.all([
+  const [byYear, byRating, byCountry, byTag, byType, byFormat, byAuthor, byFiction, byDecade, byGender, byEditorial, byStatus, summary, allBooks] = await Promise.all([
     getBooksByReadYear(),
     getBooksByRating(),
     getBooksByCountry(),
@@ -30,6 +32,7 @@ export default async function ChartsPage() {
     getBooksByEditorial(),
     getBooksByStatus(),
     getChartsSummary(),
+    getBooks(),
   ]);
 
   const labelClass = "font-mono text-[11px] uppercase tracking-widest text-text-muted";
@@ -53,6 +56,10 @@ export default async function ChartsPage() {
           <p className={labelClass}>Autorxs</p>
           <p className="font-heading text-2xl md:text-[34px] leading-[1.1] text-text mt-1">{summary.totalAuthors}</p>
         </div>
+      </div>
+
+      <div className="mb-7">
+        <ChartExplorer books={allBooks} />
       </div>
 
       <div className="mb-7">
