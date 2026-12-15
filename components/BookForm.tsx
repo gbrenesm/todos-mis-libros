@@ -174,6 +174,22 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
 
       <div className={`grid gap-4 ${isRead ? "grid-cols-3" : "grid-cols-2"}`}>
         <div className="flex flex-col gap-1">
+          <label htmlFor="book_type" className={labelClass}>Tipo de libro</label>
+          <select id="book_type" name="book_type" defaultValue="novela" className={selectClass}>
+            <option value="novela">Novela</option>
+            <option value="cuentos">Cuentos</option>
+            <option value="ensayo">Ensayo</option>
+            <option value="poesía">Poesía</option>
+          </select>
+        </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="fiction" className={labelClass}>Ficción</label>
+          <select id="fiction" name="fiction" defaultValue="true" className={selectClass}>
+            <option value="true">Sí</option>
+            <option value="false">No</option>
+          </select>
+        </div>
+        <div className="flex flex-col gap-1">
           <label htmlFor="status" className={labelClass}>Estado</label>
           <select id="status" name="status" value={status} onChange={(e) => setStatus(e.target.value)} className={selectClass}>
             <option value="por leer">Por leer</option>
@@ -181,7 +197,19 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
             <option value="leído">Leído</option>
           </select>
         </div>
-        {isRead && (
+      </div>
+
+      {isRead && (
+        <div className="grid grid-cols-3 gap-4">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="reading_times" className={labelClass}>Veces leído</label>
+            <input type="number" id="reading_times" name="reading_times" defaultValue={1} min={0} className={inputClass} />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="read_date" className={labelClass}>Fechas de lectura</label>
+            <input type="text" id="read_date" name="read_date" placeholder="2023-06, 2025-01" className={inputClass} />
+            <span className="font-body text-xs text-text-muted">Separadas por coma</span>
+          </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="rating" className={labelClass}>Calificación</label>
             <select id="rating" name="rating" defaultValue="bueno" className={selectClass}>
@@ -194,7 +222,10 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
               <option value="malo">Malo</option>
             </select>
           </div>
-        )}
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col gap-1">
           <label htmlFor="format" className={labelClass}>Formato</label>
           <select id="format" name="format" defaultValue="físico" className={selectClass}>
@@ -203,39 +234,7 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
             <option value="audiolibro">Audiolibro</option>
           </select>
         </div>
-      </div>
-
-      {isRead && (
-        <div className="grid grid-cols-2 gap-4">
-          <div className="flex flex-col gap-1">
-            <label htmlFor="reading_times" className={labelClass}>Veces leído</label>
-            <input type="number" id="reading_times" name="reading_times" defaultValue={1} min={0} className={inputClass} />
-          </div>
-          <div className="flex flex-col gap-1">
-            <label htmlFor="read_date" className={labelClass}>Fechas de lectura</label>
-            <input type="text" id="read_date" name="read_date" placeholder="2023-06, 2025-01" className={inputClass} />
-            <span className="font-body text-xs text-text-muted">Separadas por coma</span>
-          </div>
-        </div>
-      )}
-
-      <div className="grid grid-cols-3 gap-4">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="fiction" className={labelClass}>Ficción</label>
-          <select id="fiction" name="fiction" defaultValue="true" className={selectClass}>
-            <option value="true">Sí</option>
-            <option value="false">No</option>
-          </select>
-        </div>
-        <div className="flex flex-col gap-1">
-          <label htmlFor="book_type" className={labelClass}>Tipo de libro</label>
-          <select id="book_type" name="book_type" defaultValue="novela" className={selectClass}>
-            <option value="novela">Novela</option>
-            <option value="cuentos">Cuentos</option>
-            <option value="ensayo">Ensayo</option>
-            <option value="poesía">Poesía</option>
-          </select>
-        </div>
+        
         <div className="flex flex-col gap-1">
           <label htmlFor="in_library" className={labelClass}>En biblioteca</label>
           <select id="in_library" name="in_library" defaultValue="true" className={selectClass}>
