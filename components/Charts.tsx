@@ -12,6 +12,7 @@ const titleClass = "font-heading text-xl text-text pb-3 border-b-2 border-terrac
 const RATING_COLORS: Record<string, string> = {
   bueno: "#C4965A",
   "muy bueno": "#1D4A44",
+  excelente: "#2A6F6B",
   preferido: "#A8553B",
   normal: "#C8755A",
   "más o menos": "#8B7B63",

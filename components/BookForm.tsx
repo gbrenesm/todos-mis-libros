@@ -186,6 +186,7 @@ export default function BookForm({ editorials, authors, tags }: BookFormProps) {
             <label htmlFor="rating" className={labelClass}>Calificación</label>
             <select id="rating" name="rating" defaultValue="bueno" className={selectClass}>
               <option value="preferido">Preferido</option>
+              <option value="excelente">Excelente</option>
               <option value="muy bueno">Muy bueno</option>
               <option value="bueno">Bueno</option>
               <option value="normal">Normal</option>

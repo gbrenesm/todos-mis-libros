@@ -210,15 +210,17 @@ export default function AuthorDetail({ author, countrys, countryIds, canEdit = f
     );
   }
 
+  const labelCls = "font-mono text-[11px] uppercase tracking-widest text-text-muted";
+
   return (
-    <div className="flex flex-col gap-3 flex-1">
-      <div className="flex items-start justify-between">
-        <h1 className="text-3xl font-bold text-title">{fullName}</h1>
+    <div className="flex flex-col gap-3 flex-1 min-w-0">
+      <div className="flex items-start justify-between gap-3">
+        <h1 className="font-heading text-[26px] md:text-[34px] leading-[1.15] text-text">{fullName}</h1>
         {canEdit && (
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="bg-primary text-primary-light rounded-md p-2 hover:opacity-90 transition-opacity"
+            className="bg-primary text-primary-light rounded-md p-2 hover:opacity-90 transition-opacity shrink-0"
             aria-label="Editar autor"
           >
             <PencilIcon size={16} />
@@ -226,37 +228,37 @@ export default function AuthorDetail({ author, countrys, countryIds, canEdit = f
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm mt-2">
-        <div>
-          <span className="text-label text-xs font-medium tracking-wide uppercase">PAÍS</span>
-          <p className="text-value text-sm">{author.countries}</p>
+      <div className="grid grid-cols-2 gap-x-6 md:gap-x-10">
+        <div className="py-2.5 border-b border-dashed border-card-border">
+          <p className={labelCls}>País</p>
+          <p className="font-body text-[15px] text-text mt-0.5">{author.countries || "—"}</p>
         </div>
         {author.city && (
-          <div>
-            <span className="text-label text-xs font-medium tracking-wide uppercase">CIUDAD</span>
-            <p className="text-value text-sm">{author.city}</p>
+          <div className="py-2.5 border-b border-dashed border-card-border">
+            <p className={labelCls}>Ciudad</p>
+            <p className="font-body text-[15px] text-text mt-0.5">{author.city}</p>
           </div>
         )}
         {author.birthday && (
-          <div>
-            <span className="text-label text-xs font-medium tracking-wide uppercase">NACIMIENTO</span>
-            <p className="text-value text-sm">{author.birthday}</p>
+          <div className="py-2.5 border-b border-dashed border-card-border">
+            <p className={labelCls}>Nacimiento</p>
+            <p className="font-body text-[15px] text-text mt-0.5">{author.birthday}</p>
           </div>
         )}
         {author.death && (
-          <div>
-            <span className="text-label text-xs font-medium tracking-wide uppercase">MUERTE</span>
-            <p className="text-value text-sm">{author.death}</p>
+          <div className="py-2.5 border-b border-dashed border-card-border">
+            <p className={labelCls}>Muerte</p>
+            <p className="font-body text-[15px] text-text mt-0.5">{author.death}</p>
           </div>
         )}
-        <div>
-          <span className="text-label text-xs font-medium tracking-wide uppercase">GÉNERO</span>
-          <p className="text-value text-sm">{author.gender}</p>
+        <div className="py-2.5 border-b border-dashed border-card-border">
+          <p className={labelCls}>Género</p>
+          <p className="font-body text-[15px] text-text mt-0.5">{author.gender}</p>
         </div>
         {author.nobel_prize && (
-          <div>
-            <span className="text-label text-xs font-medium tracking-wide uppercase">NOBEL</span>
-            <p className="text-value text-sm">{author.nobel_prize}</p>
+          <div className="py-2.5 border-b border-dashed border-card-border">
+            <p className={labelCls}>Nobel</p>
+            <p className="font-body text-[15px] text-text mt-0.5">{author.nobel_prize}</p>
           </div>
         )}
       </div>

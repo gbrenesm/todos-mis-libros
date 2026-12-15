@@ -19,11 +19,11 @@ export default async function MapsPage() {
   const menAuthors = authorsData.filter((a) => a.gender === "hombre");
 
   return (
-    <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
+    <main className="px-4 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-8 md:pt-11 pb-16">
       <p className="font-mono text-[11px] uppercase tracking-widest text-text-muted mb-2">
         Atlas de procedencia
       </p>
-      <h1 className="font-heading text-[40px] leading-[1.1] text-text mb-8">
+      <h1 className="font-heading text-[28px] md:text-[40px] leading-[1.1] text-text mb-8">
         Mapas de autoras, autores y autorxs
       </h1>
 

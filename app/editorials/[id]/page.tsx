@@ -23,7 +23,7 @@ export default async function EditorialDetailPage({ params }: Props) {
   ]);
 
   return (
-    <main className="px-6 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-11 pb-16">
+    <main className="px-4 md:px-12 lg:px-20 xl:px-32 2xl:px-48 pt-8 md:pt-11 pb-16">
       <div className="mb-8">
         <EditorialDetail editorial={editorial} countrys={countrys} canEdit={admin} />
       </div>
@@ -34,7 +34,7 @@ export default async function EditorialDetailPage({ params }: Props) {
         </h2>
 
         {books.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
             {books.map((book) => (
               <BookCard key={book.id} book={book} />
             ))}
