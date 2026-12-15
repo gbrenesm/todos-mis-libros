@@ -12,8 +12,10 @@ const coverColors = [
 
 const ratingColors: Record<string, string> = {
   preferido: "#A8553B",
+  excelente: "#2A6F6B",
   "muy bueno": "#1D4A44",
   bueno: "#C4965A",
+  normal: "#C8755A",
   "más o menos": "#8B7B63",
   malo: "#2C1A0E",
 };

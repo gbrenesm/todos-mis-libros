@@ -29,8 +29,10 @@ type TagOption = { id: string; name: string };
 
 const ratingColors: Record<string, string> = {
   preferido: "#A8553B",
+  excelente: "#2A6F6B",
   "muy bueno": "#1D4A44",
   bueno: "#C4965A",
+  normal: "#C8755A",
   "más o menos": "#8B7B63",
   malo: "#2C1A0E",
 };
@@ -91,6 +93,7 @@ export default function BookDetail({ book, allTags, canEdit = false }: { book: B
             ]} />
             <EditSelect label="Calificación" name="rating" defaultValue={book.rating} options={[
               { value: "preferido", label: "Preferido" },
+              { value: "excelente", label: "Excelente" },
               { value: "muy bueno", label: "Muy bueno" },
               { value: "bueno", label: "Bueno" },
               { value: "normal", label: "Normal" },
@@ -186,19 +189,32 @@ export default function BookDetail({ book, allTags, canEdit = false }: { book: B
     <div className="flex-1 relative bg-card border border-card-border rounded-lg px-5 pt-5 pb-6 md:px-9 md:pt-7 md:pb-9 shadow-[0_2px_0_var(--color-card-shadow),0_8px_18px_rgba(92,74,42,0.10)]">
       {/* Header */}
       <div className="pb-4 border-b-2 border-terracotta-light">
-        <h1 className="font-heading text-[28px] md:text-[34px] leading-[1.15] text-text">{book.name}</h1>
-        {book.author_id ? (
-          <Link href={`/authors/${book.author_id}`} className="font-handwritten text-[22px] md:text-[26px] text-brown hover:opacity-80 transition-opacity">
-            {book.authors}
-          </Link>
-        ) : (
-          <p className="font-handwritten text-[22px] md:text-[26px] text-brown">{book.authors}</p>
-        )}
+        <div className="flex justify-between items-start gap-4">
+          <div>
+            <h1 className="font-heading text-[28px] md:text-[34px] leading-[1.15] text-text">{book.name}</h1>
+            {book.author_id ? (
+              <Link href={`/authors/${book.author_id}`} className="font-handwritten text-[22px] md:text-[26px] text-brown hover:opacity-80 transition-opacity">
+                {book.authors}
+              </Link>
+            ) : (
+              <p className="font-handwritten text-[22px] md:text-[26px] text-brown">{book.authors}</p>
+            )}
+          </div>
+          {canEdit && (
+            <button
+              type="button"
+              onClick={() => setEditing(true)}
+              className="hidden md:block shrink-0 bg-primary text-primary-light rounded-lg px-3.5 py-2.5 text-[13px] font-medium font-body hover:opacity-90 transition-opacity"
+            >
+              Editar ficha
+            </button>
+          )}
+        </div>
         {canEdit && (
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="w-full md:w-auto mt-3 bg-primary text-primary-light rounded-lg px-3.5 py-2.5 text-[13px] font-medium font-body hover:opacity-90 transition-opacity"
+            className="md:hidden w-full mt-3 bg-primary text-primary-light rounded-lg px-3.5 py-2.5 text-[13px] font-medium font-body hover:opacity-90 transition-opacity"
           >
             Editar ficha
           </button>

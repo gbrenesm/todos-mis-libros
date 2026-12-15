@@ -24,7 +24,8 @@ const sortLabels: Record<SortOption, string> = {
 };
 
 const ratingOrder: Record<string, number> = {
-  preferido: 5,
+  preferido: 6,
+  excelente: 5,
   "muy bueno": 4,
   bueno: 3,
   normal: 2.5,
@@ -258,6 +259,7 @@ export default function BooksGrid({ books, readTotal, readThisYear, favorites }:
             <select value={ratingFilter} onChange={(e) => setRatingFilter(e.target.value)} className={`${selectClass} min-w-0`}>
               <option value="">Todas</option>
               <option value="preferido">Preferido</option>
+              <option value="excelente">Excelente</option>
               <option value="muy bueno">Muy bueno</option>
               <option value="bueno">Bueno</option>
               <option value="normal">Normal</option>

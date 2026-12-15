@@ -13,8 +13,10 @@ type Props = {
 
 const ratingColors: Record<string, string> = {
   preferido: "#A8553B",
+  excelente: "#2A6F6B",
   "muy bueno": "#1D4A44",
   bueno: "#C4965A",
+  normal: "#C8755A",
   "más o menos": "#8B7B63",
   malo: "#2C1A0E",
 };
@@ -63,8 +65,10 @@ export default function StorySection({ bookId, storys, canEdit = false }: Props)
             <label htmlFor="story-rating" className={labelClass}>Calificación</label>
             <select id="story-rating" name="rating" defaultValue="bueno" className={inputClass}>
               <option value="preferido">Preferido</option>
+              <option value="excelente">Excelente</option>
               <option value="muy bueno">Muy bueno</option>
               <option value="bueno">Bueno</option>
+              <option value="normal">Normal</option>
               <option value="más o menos">Más o menos</option>
               <option value="malo">Malo</option>
             </select>

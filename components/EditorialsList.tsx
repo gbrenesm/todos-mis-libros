@@ -45,11 +45,11 @@ export default function EditorialsList({ editorials }: Props) {
   return (
     <>
       {/* Alphabet tabs */}
-      <div className="flex">
+      <div className="flex overflow-x-auto scrollbar-hide">
         <button
           type="button"
           onClick={() => setLetterFilter("")}
-          className={`font-mono text-[13px] px-3.5 py-2 rounded-t-lg border border-b-0 border-card-border transition-colors ${
+          className={`font-mono text-[13px] px-3.5 py-2 rounded-t-lg border border-b-0 border-card-border transition-colors shrink-0 ${
             letterFilter === ""
               ? "bg-primary text-primary-light border-primary"
               : "bg-highlight text-text-warm hover:bg-card"
@@ -62,7 +62,7 @@ export default function EditorialsList({ editorials }: Props) {
             key={letter}
             type="button"
             onClick={() => setLetterFilter(letterFilter === letter ? "" : letter)}
-            className={`font-mono text-[13px] px-3.5 py-2 rounded-t-lg border border-b-0 border-card-border transition-colors ${
+            className={`font-mono text-[13px] px-3.5 py-2 rounded-t-lg border border-b-0 border-card-border transition-colors shrink-0 ${
               letterFilter === letter
                 ? "bg-primary text-primary-light border-primary"
                 : "bg-highlight text-text-warm hover:bg-card"
@@ -74,7 +74,7 @@ export default function EditorialsList({ editorials }: Props) {
       </div>
 
       {/* Search */}
-      <section className="p-5 bg-card border border-card-border rounded-[0_12px_12px_12px] mb-8">
+      <section className="p-4 md:p-5 bg-card border border-card-border rounded-[0_12px_12px_12px] mb-8">
         <label className="flex flex-col gap-2">
           <span className={labelClass}>Buscar editorial</span>
           <input
@@ -88,7 +88,7 @@ export default function EditorialsList({ editorials }: Props) {
       </section>
 
       {/* Editorial cards grid */}
-      <section className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-[18px]">
+      <section className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3 sm:gap-[18px]">
         {filtered.map((e) => {
           const color = coverColors[hashCode(e.name) % coverColors.length];
           return (

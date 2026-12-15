@@ -76,7 +76,7 @@ export default function AuthorsMap({ data, title, color, gradientSteps, authors 
   const topCountries = sorted.slice(0, 2);
 
   return (
-    <div className="bg-card border border-card-border rounded-lg p-[22px_26px_28px] shadow-[0_2px_0_var(--color-card-shadow),0_6px_14px_rgba(92,74,42,0.10)]">
+    <div className="bg-card border border-card-border rounded-lg p-4 md:p-[22px_26px_28px] shadow-[0_2px_0_var(--color-card-shadow),0_6px_14px_rgba(92,74,42,0.10)]">
       <h2 className="font-heading text-xl text-text pb-3 border-b-2 border-terracotta-light mb-[18px]">
         {title}
       </h2>
